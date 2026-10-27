@@ -1,0 +1,147 @@
+import { motion, useScroll, useTransform } from "framer-motion";
+import Asterisk from "./Asterisk";
+
+const PORTRAIT =
+    "https://static.prod-images.emergentagent.com/jobs/4c5c591a-b48f-48c9-b0be-80621eba5742/images/20cb3e17688005336bc032e14d9638a123472941d4ea6358846c609e536c2e95.jpeg";
+
+const line = {
+    hidden: { y: "115%" },
+    visible: (i) => ({
+        y: "0%",
+        transition: { duration: 1.1, ease: [0.76, 0, 0.24, 1], delay: 0.1 + i * 0.13 },
+    }),
+};
+
+const fade = {
+    hidden: { opacity: 0, y: 18 },
+    visible: (i) => ({
+        opacity: 1,
+        y: 0,
+        transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.7 + i * 0.12 },
+    }),
+};
+
+export default function Hero({ ready }) {
+    const state = ready ? "visible" : "hidden";
+    const { scrollY } = useScroll();
+    const yImg = useTransform(scrollY, [0, 900], [0, -90]);
+    const yTitle = useTransform(scrollY, [0, 900], [0, 60]);
+
+    return (
+        <section
+            id="top"
+            data-testid="hero"
+            className="relative min-h-screen flex flex-col justify-between overflow-hidden px-5 md:px-10 pt-24 md:pt-28"
+        >
+            <motion.div style={{ y: yTitle }} className="relative z-10">
+                <motion.div
+                    variants={fade}
+                    custom={0}
+                    initial="hidden"
+                    animate={state}
+                    className="flex items-center justify-between font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase mb-6 md:mb-10"
+                >
+                    <span>Folio — Vol. 01</span>
+                    <span className="flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-ink pulse-dot" />
+                        Open for select work
+                    </span>
+                </motion.div>
+
+                <h1 className="relative z-10 font-display font-extrabold uppercase leading-[0.82] tracking-tightest text-[18vw] md:text-[16.5vw]">
+                    <span className="block overflow-hidden pb-[0.06em]">
+                        <motion.span
+                            data-testid="hero-line-ai"
+                            variants={line}
+                            custom={0}
+                            initial="hidden"
+                            animate={state}
+                            className="block"
+                        >
+                            AI
+                            <Asterisk className="inline-block w-[9vw] h-[9vw] md:w-[6vw] md:h-[6vw] ml-[1.5vw] -mt-[2vw] spin-slow" />
+                        </motion.span>
+                    </span>
+                    <span className="block overflow-hidden pb-[0.08em]">
+                        <motion.span
+                            data-testid="hero-line-engineer"
+                            variants={line}
+                            custom={1}
+                            initial="hidden"
+                            animate={state}
+                            className="block"
+                        >
+                            Engineer<span className="text-dim">.</span>
+                        </motion.span>
+                    </span>
+                </h1>
+
+                {/* portrait — merges into paper */}
+                <motion.div
+                    style={{ y: yImg }}
+                    className="pointer-events-none relative z-0 mt-10 md:mt-0 md:absolute md:right-[3%] md:top-[6%] md:h-[86vh]"
+                    data-testid="hero-portrait"
+                >
+                    <motion.img
+                        src={PORTRAIT}
+                        alt="Portrait of Arjun Nair"
+                        initial={{ clipPath: "inset(100% 0% 0% 0%)", opacity: 0 }}
+                        animate={ready ? { clipPath: "inset(0% 0% 0% 0%)", opacity: 1 } : {}}
+                        transition={{ duration: 1.4, ease: [0.76, 0, 0.24, 1], delay: 0.35 }}
+                        className="portrait-merge mx-auto w-[72%] h-auto md:mx-0 md:w-auto md:h-full md:object-top select-none"
+                        draggable={false}
+                    />
+                </motion.div>
+            </motion.div>
+
+            <div className="relative z-10 mt-10 md:mt-16">
+                <div className="flex flex-col md:flex-row md:items-end md:justify-start md:gap-20 gap-6 md:gap-10 pb-6 md:pb-8">
+                    <motion.p
+                        variants={fade}
+                        custom={1}
+                        initial="hidden"
+                        animate={state}
+                        className="font-serifaccent italic text-2xl md:text-3xl leading-snug max-w-md"
+                    >
+                        building machines
+                        <br />
+                        that think —
+                    </motion.p>
+
+                    <motion.p
+                        variants={fade}
+                        custom={2}
+                        initial="hidden"
+                        animate={state}
+                        className="font-body text-sm md:text-base leading-relaxed max-w-xs text-ink/70"
+                        data-testid="hero-subline"
+                    >
+                        I design, train and ship production LLM systems — agents,
+                        retrieval, fine-tuning — for teams that care about craft.
+                    </motion.p>
+                </div>
+
+                <motion.div
+                    variants={fade}
+                    custom={3}
+                    initial="hidden"
+                    animate={state}
+                    className="grid grid-cols-2 md:grid-cols-3 gap-3 border-t border-line py-4 md:py-5 font-mono text-[9px] md:text-[11px] tracking-[0.18em] uppercase"
+                >
+                    <span data-testid="hero-meta-location">Based in Bengaluru — works worldwide</span>
+                    <a
+                        href="mailto:hello@arjunnair.ai"
+                        data-testid="hero-meta-email"
+                        className="nav-link justify-self-start md:justify-self-center"
+                    >
+                        hello@arjunnair.ai
+                    </a>
+                    <span className="hidden md:flex items-center gap-2 justify-self-end text-dim">
+                        Scroll to explore
+                        <span className="drift-down inline-block">↓</span>
+                    </span>
+                </motion.div>
+            </div>
+        </section>
+    );
+}
