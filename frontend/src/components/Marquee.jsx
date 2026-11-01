@@ -20,7 +20,7 @@ export default function Marquee() {
                     key={item + (ariaHidden ? "-b" : "-a")}
                     className="flex items-center gap-8 md:gap-14 pr-8 md:pr-14"
                 >
-                    <span className="font-display font-bold uppercase tracking-tightest text-3xl md:text-6xl whitespace-nowrap">
+                    <span className="font-display font-bold uppercase tracking-tightest text-4xl md:text-7xl whitespace-nowrap">
                         {item}
                     </span>
                     <Asterisk className="w-5 h-5 md:w-8 md:h-8 text-dim shrink-0" />

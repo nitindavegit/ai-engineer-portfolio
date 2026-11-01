@@ -31,17 +31,22 @@ Create a portfolio for the job role "AI Engineering". White minimalistic design,
 - Fonts: Cabinet Grotesk (Fontshare), JetBrains Mono + Manrope + Instrument Serif (Google)
 - Custom SVG asterisk logo mark, used as favicon + nav brand
 
-## Sections (single scroll)
-1. Preloader — rAF counter 0→100, masked slide-up exit
-2. Fixed nav — mix-blend-difference, live Asia/Kolkata clock, lenis anchor scrolling
-3. Hero — kinetic masked line-by-line reveal ("AI ✳ / ENGINEER."), duotone portrait merged via multiply + radial mask, scroll parallax, meta bar
-4. Editorial marquee — slow 55s loop, mono/display mix
-5. About — word-by-word opacity reveal tied to scroll progress, serif italic accents, stats band
-6. Selected Work — 4 editorial rows (Orchestra, Second Brain, Pulse, Mimic), cursor-following image preview on desktop, inversion hover
-7. Neural Field — 6,000-point WebGL sphere, drag-to-rotate, cursor repel shader, scroll-linked rotation, ghost typography behind
-8. Capabilities — asymmetric aligned bento (7/5 + 4/4/4), invert-on-hover cells
-9. Experience — 4 typographic timeline rows
-10. Footer — giant masked "LET'S BUILD / something.", magnetic circular email button, socials, back-to-top
+## Sections (single scroll) — upgraded 2026-11-01 from user's reference sites
+1. Preloader — Verris-inspired: "NITIN / DAVE" per-letter masked reveal + padded counter + hairline, curtain exit
+2. Fixed nav — mix-blend-difference, live IST clock, lenis anchor scrolling
+3. Hero — Kajo-scale type (17.5vw), masked line reveal, portrait merge + cursor tilt (interactive photo), scroll parallax
+4. Editorial marquee — bigger (7xl), slow 55s loop
+5. About — word-by-word scroll reveal, real stats (9.09 CGPA / 33 repos / 04 agents / 05 DL courses)
+6. TurnCard (NEW — caring-slide #gear homage) — sticky 260vh; portrait card spins 360° on scroll then slides aside; "BUILDER FIRST." text reveals
+7. Works — 4 rows (ClauseIQ/JobWise/ByteBrief/Manimate), cursor-following preview with gif-like flipbook (kenburns + treatment-shift frames; second-frame image generation failed to persist — 403 — so CSS treatment frames used instead), rows link to real GitHub repos
+8. FoldDevice (NEW — Foldfolio homage, AI domain) — sticky 230vh; laptop/terminal unfolds (rotateX) on scroll showing Manimate studio + typed terminal lines
+9. NeuralField — 6,000-node WebGL sphere (renumbered 04)
+10. BlurWords (NEW — Aperture homage) — giant blurred drifting words (AGENTS/SYSTEMS/SHIPPED) behind crisp "Make it work. then make it beautiful."
+11. Capabilities bento (05), Experience & education (06), Footer (07) — Mondragon per-letter staggered reveal on "LET'S BUILD something."
+
+## Notes
+- Image generation: first batch persisted fine; a later batch returned URLs that 403. If regenerating frames, verify with curl before wiring them in.
+- Pending from user: their real photo (swap Hero.jsx + TurnCard.jsx PORTRAIT), further UI tweaks.
 
 ## Motion Specs
 - Masked reveals: y 110%→0, cubic-bezier(0.76,0,0.24,1), 1–1.1s, staggered

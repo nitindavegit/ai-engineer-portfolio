@@ -119,6 +119,19 @@ body {
     animation: drift-down 2.2s ease-in-out infinite;
 }
 
+/* ---- ken burns (gif-like frames) ---- */
+@keyframes kenburns {
+    0% {
+        transform: scale(1.02) translate(0, 0);
+    }
+    100% {
+        transform: scale(1.14) translate(-2%, -2%);
+    }
+}
+.kenburns {
+    animation: kenburns 9s ease-in-out infinite alternate;
+}
+
 /* ---- nav underline ---- */
 .nav-link {
     position: relative;
@@ -151,7 +164,8 @@ body {
     .marquee-track,
     .spin-slow,
     .pulse-dot,
-    .drift-down {
+    .drift-down,
+    .kenburns {
         animation: none;
     }
 }

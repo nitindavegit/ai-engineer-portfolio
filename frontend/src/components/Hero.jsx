@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, useMotionValue, useSpring } from "framer-motion";
 import Asterisk from "./Asterisk";
 
 const PORTRAIT =
@@ -27,11 +27,28 @@ export default function Hero({ ready }) {
     const yImg = useTransform(scrollY, [0, 900], [0, -90]);
     const yTitle = useTransform(scrollY, [0, 900], [0, 60]);
 
+    // interactive photo tilt
+    const rxc = useMotionValue(0);
+    const ryc = useMotionValue(0);
+    const rx = useSpring(rxc, { stiffness: 90, damping: 18 });
+    const ry = useSpring(ryc, { stiffness: 90, damping: 18 });
+    const onTilt = (e) => {
+        const cx = window.innerWidth / 2;
+        const cy = window.innerHeight / 2;
+        ryc.set(((e.clientX - cx) / cx) * 2.6);
+        rxc.set(-((e.clientY - cy) / cy) * 2.2);
+    };
+
     return (
         <section
             id="top"
             data-testid="hero"
             className="relative min-h-screen flex flex-col justify-between overflow-hidden px-5 md:px-10 pt-24 md:pt-28"
+            onMouseMove={onTilt}
+            onMouseLeave={() => {
+                rxc.set(0);
+                ryc.set(0);
+            }}
         >
             <motion.div style={{ y: yTitle }} className="relative z-10">
                 <motion.div
@@ -48,7 +65,7 @@ export default function Hero({ ready }) {
                     </span>
                 </motion.div>
 
-                <h1 className="relative z-10 font-display font-extrabold uppercase leading-[0.82] tracking-tightest text-[18vw] md:text-[16.5vw]">
+                <h1 className="relative z-10 font-display font-extrabold uppercase leading-[0.82] tracking-tightest text-[18vw] md:text-[17.5vw]">
                     <span className="block overflow-hidden pb-[0.06em]">
                         <motion.span
                             data-testid="hero-line-ai"
@@ -76,10 +93,10 @@ export default function Hero({ ready }) {
                     </span>
                 </h1>
 
-                {/* portrait — merges into paper */}
+                {/* portrait — merges into paper, tilts with cursor */}
                 <motion.div
-                    style={{ y: yImg }}
-                    className="pointer-events-none relative z-0 mt-10 md:mt-0 md:absolute md:right-[3%] md:top-[6%] md:h-[86vh]"
+                    style={{ y: yImg, rotateX: rx, rotateY: ry, transformPerspective: 1200 }}
+                    className="pointer-events-none relative z-0 mt-10 md:mt-0 md:absolute md:right-[3%] md:top-[6%] md:h-[86vh] will-change-transform"
                     data-testid="hero-portrait"
                 >
                     <motion.img

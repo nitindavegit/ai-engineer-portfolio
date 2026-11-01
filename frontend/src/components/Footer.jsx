@@ -38,6 +38,36 @@ const SOCIALS = [
     { label: "Resume", href: "/resume.pdf" },
 ];
 
+const letterVar = {
+    hidden: { y: "115%", rotate: 5 },
+    visible: (i) => ({
+        y: "0%",
+        rotate: 0,
+        transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1], delay: 0.05 + i * 0.045 },
+    }),
+};
+
+function AnimatedLetters({ text, serif = false, testid }) {
+    return (
+        <span className="block" data-testid={testid}>
+            {text.split("").map((c, i) => (
+                <span
+                    key={i}
+                    className="inline-block overflow-hidden align-bottom pb-[0.06em] -mb-[0.06em]"
+                >
+                    <motion.span
+                        variants={letterVar}
+                        custom={i}
+                        className={`inline-block will-change-transform ${serif ? "font-serifaccent italic normal-case tracking-normal font-normal" : ""}`}
+                    >
+                        {c === " " ? " " : c}
+                    </motion.span>
+                </span>
+            ))}
+        </span>
+    );
+}
+
 export default function Footer() {
     return (
         <footer
@@ -46,51 +76,24 @@ export default function Footer() {
             className="px-5 md:px-10 pt-24 md:pt-40 pb-8 border-t border-line"
         >
             <div className="flex items-center gap-4 font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim mb-10 md:mb-16">
-                <span>06</span>
+                <span>07</span>
                 <span className="h-px flex-1 bg-line" />
                 <span>Contact</span>
             </div>
 
             <div className="relative">
-                <h2 className="font-display font-extrabold uppercase tracking-tightest leading-[0.84] text-[17vw] md:text-[14vw]">
-                    {["Let's build", "something"].map((line, li) => (
-                        <motion.span
-                            key={line}
-                            className="block overflow-hidden pb-[0.06em]"
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true, amount: 0.6 }}
-                        >
-                            <motion.span
-                                data-testid={`footer-line-${li}`}
-                                variants={{
-                                    hidden: { y: "110%" },
-                                    visible: {
-                                        y: "0%",
-                                        transition: {
-                                            duration: 1,
-                                            delay: li * 0.12,
-                                            ease: [0.76, 0, 0.24, 1],
-                                        },
-                                    },
-                                }}
-                                className="block"
-                            >
-                                {li === 1 ? (
-                                    <>
-                                        <span className="font-serifaccent italic normal-case tracking-normal">
-                                            {line.split(" ")[0]}
-                                        </span>{" "}
-                                        {line.split(" ")[1]}
-                                        <span className="text-dim">.</span>
-                                    </>
-                                ) : (
-                                    line
-                                )}
-                            </motion.span>
-                        </motion.span>
-                    ))}
-                </h2>
+                <motion.h2
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.5 }}
+                    className="font-display font-extrabold uppercase tracking-tightest leading-[0.84] text-[17vw] md:text-[15vw]"
+                >
+                    <AnimatedLetters text="Let's build" testid="footer-line-0" />
+                    <span className="flex items-baseline gap-[2vw]">
+                        <AnimatedLetters text="something" serif testid="footer-line-1" />
+                        <span className="text-dim">.</span>
+                    </span>
+                </motion.h2>
 
                 <MagneticButton
                     data-testid="footer-email-btn"

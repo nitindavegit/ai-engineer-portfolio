@@ -232,7 +232,7 @@ export default function NeuralField() {
             <div ref={canvasRef} className="absolute inset-0 z-10" />
 
             <div className="absolute top-20 left-5 md:top-12 md:left-10 z-20 font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim pointer-events-none">
-                03 — Neural playground
+                04 — Neural playground
             </div>
             <div className="absolute top-20 right-5 md:top-12 md:right-10 z-20 font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim pointer-events-none text-right hidden sm:block">
                 6,000 nodes · live

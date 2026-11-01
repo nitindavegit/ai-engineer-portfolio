@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { motion, useMotionValue, useSpring, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
@@ -78,10 +78,18 @@ function ParallaxImg({ src, alt, idx }) {
 
 export default function Works() {
     const [active, setActive] = useState(null);
+    const [frame, setFrame] = useState(0);
     const x = useMotionValue(0);
     const y = useMotionValue(0);
     const sx = useSpring(x, { stiffness: 160, damping: 22, mass: 0.5 });
     const sy = useSpring(y, { stiffness: 160, damping: 22, mass: 0.5 });
+
+    useEffect(() => {
+        if (active === null) return;
+        setFrame(0);
+        const id = setInterval(() => setFrame((f) => (f + 1) % 2), 850);
+        return () => clearInterval(id);
+    }, [active]);
 
     return (
         <section
@@ -115,7 +123,7 @@ export default function Works() {
                             <span className="font-mono text-[10px] md:text-xs tracking-[0.2em] text-dim group-hover:text-current">
                                 0{i + 1}
                             </span>
-                            <h3 className="font-display font-extrabold uppercase tracking-tightest leading-none text-[10.5vw] md:text-[5.5vw] flex-1 transition-transform duration-500 group-hover:translate-x-3 md:group-hover:translate-x-6">
+                            <h3 className="font-display font-extrabold uppercase tracking-tightest leading-none text-[10.5vw] md:text-[6.2vw] flex-1 transition-transform duration-500 group-hover:translate-x-3 md:group-hover:translate-x-6">
                                 {p.title}
                             </h3>
                             <div className="hidden md:flex flex-col items-end gap-2 w-64">
@@ -138,7 +146,7 @@ export default function Works() {
                 ))}
             </div>
 
-            {/* floating preview — desktop only */}
+            {/* floating preview — desktop only, flipbook frames like a gif */}
             <motion.div
                 data-testid="works-preview"
                 className="hidden lg:block fixed top-0 left-0 z-30 pointer-events-none"
@@ -151,13 +159,14 @@ export default function Works() {
                         rotate: active === null ? -6 : 0,
                     }}
                     transition={{ type: "spring", stiffness: 200, damping: 24 }}
-                    className="w-[26rem] -translate-x-1/2 -translate-y-1/2 overflow-hidden border border-ink/10 shadow-2xl"
+                    className="w-[26rem] -translate-x-1/2 -translate-y-1/2 overflow-hidden border border-ink/10 shadow-2xl bg-mute"
                 >
                     {active !== null && (
                         <img
+                            key={frame}
                             src={PROJECTS[active].img}
                             alt=""
-                            className="w-full aspect-[3/2] object-cover"
+                            className={`w-full aspect-[3/2] object-cover kenburns transition-[filter] duration-500 ${frame === 1 ? "contrast-[1.22] brightness-[1.07] saturate-[1.15]" : ""}`}
                         />
                     )}
                 </motion.div>

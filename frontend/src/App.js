@@ -8,8 +8,11 @@ import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import Marquee from "./components/Marquee";
 import About from "./components/About";
+import TurnCard from "./components/TurnCard";
 import Works from "./components/Works";
+import FoldDevice from "./components/FoldDevice";
 import NeuralField from "./components/NeuralField";
+import BlurWords from "./components/BlurWords";
 import Bento from "./components/Bento";
 import Experience from "./components/Experience";
 import Footer from "./components/Footer";
@@ -79,8 +82,11 @@ function App() {
                     <Hero ready={!loading} />
                     <Marquee />
                     <About />
+                    <TurnCard />
                     <Works />
+                    <FoldDevice />
                     <NeuralField />
+                    <BlurWords />
                     <Bento />
                     <Experience />
                 </main>

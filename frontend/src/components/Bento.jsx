@@ -51,7 +51,7 @@ export default function Bento() {
             className="px-5 md:px-10 py-24 md:py-40"
         >
             <div className="flex items-center gap-4 font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim mb-10 md:mb-16">
-                <span>04</span>
+                <span>05</span>
                 <span className="h-px flex-1 bg-line" />
                 <span>Capabilities</span>
             </div>
