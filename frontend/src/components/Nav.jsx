@@ -46,7 +46,7 @@ export default function Nav() {
                     aria-label="Back to top"
                 >
                     <Asterisk className="w-3.5 h-3.5 spin-slow" />
-                    <span>Arjun Nair</span>
+                    <span>Nitin Dave</span>
                 </button>
 
                 <div className="hidden md:flex items-center gap-8 font-mono text-[11px] tracking-[0.2em] uppercase">
@@ -68,7 +68,7 @@ export default function Nav() {
 
                 <div className="flex items-center gap-4 font-mono text-[11px] tracking-[0.2em] uppercase">
                     <span data-testid="nav-clock" className="hidden sm:inline text-white/70">
-                        BLR {time}
+                        IST {time}
                     </span>
                     <a
                         href="#contact"

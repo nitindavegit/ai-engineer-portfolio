@@ -4,44 +4,46 @@ import { ArrowUpRight } from "lucide-react";
 
 const PROJECTS = [
     {
-        id: "orchestra",
-        title: "Orchestra",
-        desc: "Multi-agent orchestration layer routing 40M tasks a day.",
-        tags: ["LLM", "Agents", "Graphs"],
-        year: "2025",
-        img: "https://static.prod-images.emergentagent.com/jobs/4c5c591a-b48f-48c9-b0be-80621eba5742/images/9200f97618345ed9e34a04553e03f6e950dc9bbfd5711877c2064071d80129c2.jpeg",
-    },
-    {
-        id: "secondbrain",
-        title: "Second Brain",
-        desc: "Retrieval engine that answers with receipts, not vibes.",
-        tags: ["RAG", "Vector Search", "Evals"],
-        year: "2024",
+        id: "clauseiq",
+        title: "ClauseIQ",
+        desc: "Multi-agent contract review — risk ratings, redlines, exec reports.",
+        tags: ["Google ADK", "Gemini 2.5", "Multi-Agent"],
+        year: "2026",
+        url: "https://github.com/nitindavegit/ClauseIQ",
         img: "https://static.prod-images.emergentagent.com/jobs/4c5c591a-b48f-48c9-b0be-80621eba5742/images/f2d6b1ab3f7698322d54cc94513ab4f16258410f1c0b3c4c293f922b25b75694.jpeg",
     },
     {
-        id: "pulse",
-        title: "Pulse",
-        desc: "Observability for inference — latency, drift, cost, live.",
-        tags: ["MLOps", "Telemetry"],
-        year: "2024",
+        id: "jobwise",
+        title: "JobWise",
+        desc: "AI hiring — resume parsing, candidate matching, ATS dashboards.",
+        tags: ["FastAPI", "React", "PostgreSQL"],
+        year: "2026",
+        url: "https://github.com/nitindavegit/JobWise",
         img: "https://static.prod-images.emergentagent.com/jobs/4c5c591a-b48f-48c9-b0be-80621eba5742/images/d560b5ca6e397c388c01ae772e375e9f9e11ff6845b77601b3b4af0673aa95f6.jpeg",
     },
     {
-        id: "mimic",
-        title: "Mimic",
-        desc: "Realtime voice agents with 320ms round-trip empathy.",
-        tags: ["Speech", "Streaming"],
-        year: "2023",
+        id: "bytebrief",
+        title: "ByteBrief",
+        desc: "Four agents that find, summarize and publish trending tech news.",
+        tags: ["CrewAI", "Gemini", "Serper"],
+        year: "2025",
+        url: "https://github.com/nitindavegit/CREWAI-X-Agent",
+        img: "https://static.prod-images.emergentagent.com/jobs/4c5c591a-b48f-48c9-b0be-80621eba5742/images/9200f97618345ed9e34a04553e03f6e950dc9bbfd5711877c2064071d80129c2.jpeg",
+    },
+    {
+        id: "manimate",
+        title: "Manimate",
+        desc: "Prompts in, Manim-rendered educational videos out.",
+        tags: ["Python", "Manim", "AI Video"],
+        year: "2025",
+        url: "https://github.com/nitindavegit/manimate-vision-forge",
         img: "https://static.prod-images.emergentagent.com/jobs/4c5c591a-b48f-48c9-b0be-80621eba5742/images/52eff74547d2e85237ed0841fb091e4e5af32896ea02b32e4ffe7584227f1a16.jpeg",
     },
 ];
 
 function ProjectImage({ p, i }) {
-    const ref = useRef(null);
     return (
         <motion.div
-            ref={ref}
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
@@ -94,7 +96,7 @@ export default function Works() {
             <div className="flex items-center gap-4 font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim mb-10 md:mb-16">
                 <span>02</span>
                 <span className="h-px flex-1 bg-line" />
-                <span>Selected work — 2023/25</span>
+                <span>Selected work — 2025/26</span>
             </div>
 
             <div className="border-b border-line">
@@ -102,8 +104,9 @@ export default function Works() {
                     <div key={p.id}>
                         <ProjectImage p={p} i={i} />
                         <motion.a
-                            href="#works"
-                            onClick={(e) => e.preventDefault()}
+                            href={p.url}
+                            target="_blank"
+                            rel="noreferrer"
                             data-testid={`work-row-${p.id}`}
                             className="work-row group relative flex items-center gap-4 md:gap-10 border-t border-line py-7 md:py-12 px-2 md:px-4 -mx-2 md:-mx-4"
                             onMouseEnter={() => setActive(i)}

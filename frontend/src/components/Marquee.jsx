@@ -1,12 +1,12 @@
 import Asterisk from "./Asterisk";
 
 const ITEMS = [
-    "Large Language Models",
-    "Neural Networks",
-    "Retrieval Augmented Generation",
     "Multi-Agent Systems",
-    "Computer Vision",
-    "MLOps",
+    "Google ADK",
+    "LLM Applications",
+    "CrewAI",
+    "FastAPI",
+    "Transformers",
 ];
 
 export default function Marquee() {

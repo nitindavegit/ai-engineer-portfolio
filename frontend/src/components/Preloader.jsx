@@ -28,8 +28,8 @@ export default function Preloader({ onDone }) {
             className="fixed inset-0 z-[100] bg-paper text-ink flex flex-col justify-between px-5 md:px-10 py-6 md:py-8"
         >
             <div className="flex justify-between font-mono text-[10px] md:text-xs tracking-[0.2em] uppercase">
-                <span>Arjun Nair</span>
-                <span className="text-dim">Folio — ©2025</span>
+                <span>Nitin Dave</span>
+                <span className="text-dim">Folio — ©2026</span>
             </div>
 
             <div className="flex items-end justify-between gap-6">

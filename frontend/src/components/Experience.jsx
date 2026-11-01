@@ -2,28 +2,28 @@ import { motion } from "framer-motion";
 
 const ROLES = [
     {
-        years: "2023 — Now",
-        role: "Lead AI Engineer",
-        org: "Nexus Labs",
-        note: "Scaling a multi-agent platform to 40M daily inferences.",
+        years: "Feb — Apr 2026",
+        role: "AI Project Intern",
+        org: "Infosys Springboard",
+        note: "Built an AI contract-compliance checker in a six-person agile team.",
     },
     {
-        years: "2021 — 2023",
-        role: "Senior ML Engineer",
-        org: "Datatrail",
-        note: "Built the retrieval stack powering search for 2M users.",
+        years: "2023 — 2027",
+        role: "B.E. Computer Eng.",
+        org: "Ghandhy Govt. Engineering College",
+        note: "Surat — CGPA 9.09.",
     },
     {
-        years: "2019 — 2021",
-        role: "ML Engineer",
-        org: "Foghorn AI",
-        note: "Shipped computer-vision quality control across 14 factories.",
+        years: "2026",
+        role: "Deep Learning Specialization",
+        org: "DeepLearning.AI",
+        note: "Five courses — CNNs, RNNs, transformers.",
     },
     {
-        years: "2017 — 2019",
-        role: "Software Engineer",
-        org: "Kite & Co.",
-        note: "Learned that boring code ships best.",
+        years: "2025",
+        role: "DSA in C++",
+        org: "PW Skills",
+        note: "Data structures & algorithms certification.",
     },
 ];
 
@@ -37,7 +37,7 @@ export default function Experience() {
             <div className="flex items-center gap-4 font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim mb-10 md:mb-16">
                 <span>05</span>
                 <span className="h-px flex-1 bg-line" />
-                <span>Experience</span>
+                <span>Experience & education</span>
             </div>
 
             <div className="border-b border-line">

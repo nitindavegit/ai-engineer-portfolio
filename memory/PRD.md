@@ -1,7 +1,19 @@
-# PRD — Arjun Nair · AI Engineer Portfolio
+# PRD — Nitin Dave · AI Engineer Portfolio
 
 ## Original Problem Statement
 Create a portfolio for the job role "AI Engineering". White minimalistic design, great fonts, layout typography, scroll effects and animation. Should not feel like a boring template website. Trendy scroll animations, framer-motion, cool/trendy/new/unique/creative elements. Should feel like a $10k designer with 10+ years UI/UX experience designed it.
+
+## Real Persona (swapped 2026-11-01 from assumed placeholder)
+- **Nitin Dave** — AI Engineer | Multi-Agent Systems | LLM Applications | Backend Engineering
+- Surat, India · nitindave2111@gmail.com · +91 9023734019
+- GitHub: https://github.com/nitindavegit (33 repos) · LinkedIn: https://www.linkedin.com/in/nitindave
+- BE Computer Engineering, Ghandhy Govt. Engineering College, Surat, 2023–2027, CGPA 9.09
+- Infosys Springboard AI Project Intern (Feb–Apr 2026, AI compliance checker, 6-person agile team)
+- Certs: DeepLearning.AI Deep Learning Specialization (2026), PW Skills DSA in C++ (2025)
+- Projects: ClauseIQ (multi-agent contract review, Google ADK + Gemini 2.5), JobWise (AI hiring, FastAPI/React/PostgreSQL), ByteBrief (4-agent CrewAI news pipeline, repo: CREWAI-X-Agent), Manimate (prompt→Manim educational video, 3 stars)
+- Resume PDF hosted at /resume.pdf (from user upload); footer Resume link + Say Hello mailto
+- Portrait image: currently AI-generated placeholder — USER WILL PROVIDE OWN PHOTO LATER (swap Hero.jsx PORTRAIT const)
+- User plans to request UI changes next (not yet specified)
 
 ## User Choices (from clarification)
 - Content: invented realistic persona (not placeholder text) — "Arjun Nair, AI Engineer, Bengaluru"

@@ -8,26 +8,26 @@ const TEXT = [
     { t: "that" },
     { t: "learn", accent: true },
     { t: "—" },
-    { t: "language" },
-    { t: "models" },
-    { t: "with" },
-    { t: "judgement," },
     { t: "agents" },
-    { t: "with" },
-    { t: "taste,", accent: true },
-    { t: "and" },
+    { t: "that" },
+    { t: "act," },
     { t: "pipelines" },
     { t: "that" },
-    { t: "hold" },
-    { t: "at" },
-    { t: "3am." },
+    { t: "publish," },
+    { t: "and" },
+    { t: "models" },
+    { t: "that" },
+    { t: "read" },
+    { t: "the" },
+    { t: "fine", accent: true },
+    { t: "print.", accent: true },
 ];
 
 const STATS = [
-    { k: "07+", v: "Years in the field" },
-    { k: "40+", v: "Models shipped to production" },
-    { k: "18", v: "Talks & papers" },
-    { k: "3.4B", v: "Tokens served daily" },
+    { k: "9.09", v: "CGPA — Computer Engineering" },
+    { k: "33", v: "Public repos on GitHub" },
+    { k: "04", v: "Agents per ByteBrief pipeline" },
+    { k: "05", v: "DeepLearning.AI courses completed" },
 ];
 
 function Word({ progress, range, children, accent }) {
@@ -87,10 +87,10 @@ export default function About() {
                 data-testid="about-body"
                 className="mt-10 md:mt-14 max-w-xl font-body text-sm md:text-base leading-relaxed text-ink/70"
             >
-                Seven years across research labs and product teams — training
-                models, then making them behave in the real world. I care about
-                the unglamorous parts: evals, latency budgets, graceful
-                failures. The result is AI you can actually ship.
+                Surat-based, graduating 2027 — but shipping like a professional.
+                Multi-agent orchestration on Google ADK and CrewAI, FastAPI
+                backends with JWT auth, and the discipline to test on real
+                contracts.
             </p>
 
             <div

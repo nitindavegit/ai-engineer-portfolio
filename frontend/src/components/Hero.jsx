@@ -44,7 +44,7 @@ export default function Hero({ ready }) {
                     <span>Folio — Vol. 01</span>
                     <span className="flex items-center gap-2">
                         <span className="w-1.5 h-1.5 rounded-full bg-ink pulse-dot" />
-                        Open for select work
+                        Open to AI engineering roles
                     </span>
                 </motion.div>
 
@@ -84,7 +84,7 @@ export default function Hero({ ready }) {
                 >
                     <motion.img
                         src={PORTRAIT}
-                        alt="Portrait of Arjun Nair"
+                        alt="Portrait of Nitin Dave"
                         initial={{ clipPath: "inset(100% 0% 0% 0%)", opacity: 0 }}
                         animate={ready ? { clipPath: "inset(0% 0% 0% 0%)", opacity: 1 } : {}}
                         transition={{ duration: 1.4, ease: [0.76, 0, 0.24, 1], delay: 0.35 }}
@@ -116,8 +116,9 @@ export default function Hero({ ready }) {
                         className="font-body text-sm md:text-base leading-relaxed max-w-xs text-ink/70"
                         data-testid="hero-subline"
                     >
-                        I design, train and ship production LLM systems — agents,
-                        retrieval, fine-tuning — for teams that care about craft.
+                        I build multi-agent systems and LLM applications — contract
+                        analysis, AI hiring, autonomous pipelines — with clean
+                        backend engineering.
                     </motion.p>
                 </div>
 
@@ -128,13 +129,13 @@ export default function Hero({ ready }) {
                     animate={state}
                     className="grid grid-cols-2 md:grid-cols-3 gap-3 border-t border-line py-4 md:py-5 font-mono text-[9px] md:text-[11px] tracking-[0.18em] uppercase"
                 >
-                    <span data-testid="hero-meta-location">Based in Bengaluru — works worldwide</span>
+                    <span data-testid="hero-meta-location">Based in Surat, India — works worldwide</span>
                     <a
-                        href="mailto:hello@arjunnair.ai"
+                        href="mailto:nitindave2111@gmail.com"
                         data-testid="hero-meta-email"
                         className="nav-link justify-self-start md:justify-self-center"
                     >
-                        hello@arjunnair.ai
+                        nitindave2111@gmail.com
                     </a>
                     <span className="hidden md:flex items-center gap-2 justify-self-end text-dim">
                         Scroll to explore
