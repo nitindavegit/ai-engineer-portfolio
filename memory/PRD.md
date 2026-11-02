@@ -48,7 +48,12 @@ Create a portfolio for the job role "AI Engineering". White minimalistic design,
 - Image generation: first batch persisted fine; a later batch returned URLs that 403. If regenerating frames, verify with curl before wiring them in.
 - Pending from user: their real photo (swap Hero.jsx + TurnCard.jsx PORTRAIT), further UI tweaks.
 
-## Iteration 3 (user reference feedback, 2026-11-02)
+## Iteration 4 (2026-11-02)
+- Preloader slowed to ~4.2s: plateau-eased counter, boot lines ("init portfolio.kernel" → "mounting agents — adk · crewai" → "decoding identity" → "ready ✓") with blinking volt block cursor, glyph-scramble decode of NITIN/DAVE.
+- Cursor rebuilt to Verris spec: view-mode = 92px circle (bg-white + mix-blend-difference) with a white ArrowUpRight in a sibling difference layer — auto-inverts on any background (white circle/black arrow on dark, black circle/white arrow on light). No text.
+- Hero headline now per-letter Mondragon reveal (y+rotate stagger) on AI / ENGINEER.
+- FoldDevice rebuilt as a literal foldable phone (two halves, rotateY ±84° around center spine, device tilt + gloss sweep) opening into a ClauseIQ agent chat UI with volt risk chips — our domain's Foldfolio homage.
+- Pending from user: real photo (Hero.jsx + TurnCard.jsx PORTRAIT).
 - Works = Mason-Taylor style: in-flow 16:9 images, clip-wipe reveal (variants on inner; IO trap fixed — never put whileInView on a 100%-clipped/translated element, observe a static parent instead), parallax + kenburns so no photo is static, alternating 74% alignment, volt arrow on hover.
 - Verris cursor: dot + difference ring + filled "VIEW ↗" circle on [data-cursor="view"].
 - Preloader: glyph-scramble decode of NITIN / DAVE + padded counter + volt hairline.

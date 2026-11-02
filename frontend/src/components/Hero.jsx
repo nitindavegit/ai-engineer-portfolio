@@ -4,11 +4,12 @@ import Asterisk from "./Asterisk";
 const PORTRAIT =
     "https://static.prod-images.emergentagent.com/jobs/4c5c591a-b48f-48c9-b0be-80621eba5742/images/20cb3e17688005336bc032e14d9638a123472941d4ea6358846c609e536c2e95.jpeg";
 
-const line = {
-    hidden: { y: "115%" },
+const letterVar = {
+    hidden: { y: "115%", rotate: 6 },
     visible: (i) => ({
         y: "0%",
-        transition: { duration: 1.1, ease: [0.76, 0, 0.24, 1], delay: 0.1 + i * 0.13 },
+        rotate: 0,
+        transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.06 + i * 0.045 },
     }),
 };
 
@@ -17,9 +18,26 @@ const fade = {
     visible: (i) => ({
         opacity: 1,
         y: 0,
-        transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.7 + i * 0.12 },
+        transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.9 + i * 0.12 },
     }),
 };
+
+function HeroLetters({ text, offset }) {
+    return text.split("").map((c, i) => (
+        <span
+            key={i}
+            className="inline-block overflow-hidden align-bottom pb-[0.05em] -mb-[0.05em]"
+        >
+            <motion.span
+                variants={letterVar}
+                custom={offset + i}
+                className="inline-block will-change-transform"
+            >
+                {c}
+            </motion.span>
+        </span>
+    ));
+}
 
 export default function Hero({ ready }) {
     const state = ready ? "visible" : "hidden";
@@ -65,33 +83,36 @@ export default function Hero({ ready }) {
                     </span>
                 </motion.div>
 
-                <h1 className="relative z-10 font-display font-extrabold uppercase leading-[0.82] tracking-tightest text-[18vw] md:text-[17.5vw]">
-                    <span className="block overflow-hidden pb-[0.06em]">
-                        <motion.span
-                            data-testid="hero-line-ai"
-                            variants={line}
-                            custom={0}
-                            initial="hidden"
-                            animate={state}
-                            className="block"
-                        >
-                            AI
-                            <Asterisk className="inline-block w-[9vw] h-[9vw] md:w-[6vw] md:h-[6vw] ml-[1.5vw] -mt-[2vw] spin-slow" />
-                        </motion.span>
+                <motion.h1
+                    initial="hidden"
+                    animate={state}
+                    className="relative z-10 font-display font-extrabold uppercase leading-[0.82] tracking-tightest text-[18vw] md:text-[17.5vw]"
+                >
+                    <span className="block" data-testid="hero-line-ai">
+                        <HeroLetters text="AI" offset={0} />
+                        <span className="inline-block overflow-hidden align-bottom pb-[0.05em] -mb-[0.05em]">
+                            <motion.span
+                                variants={letterVar}
+                                custom={2}
+                                className="inline-block"
+                            >
+                                <Asterisk className="w-[9vw] h-[9vw] md:w-[6vw] md:h-[6vw] ml-[1.5vw] -mt-[1vw] spin-slow" />
+                            </motion.span>
+                        </span>
                     </span>
-                    <span className="block overflow-hidden pb-[0.08em]">
-                        <motion.span
-                            data-testid="hero-line-engineer"
-                            variants={line}
-                            custom={1}
-                            initial="hidden"
-                            animate={state}
-                            className="block"
-                        >
-                            Engineer<span className="text-volt">.</span>
-                        </motion.span>
+                    <span className="block" data-testid="hero-line-engineer">
+                        <HeroLetters text="ENGINEER" offset={3} />
+                        <span className="inline-block overflow-hidden align-bottom pb-[0.05em] -mb-[0.05em]">
+                            <motion.span
+                                variants={letterVar}
+                                custom={11}
+                                className="inline-block text-volt"
+                            >
+                                .
+                            </motion.span>
+                        </span>
                     </span>
-                </h1>
+                </motion.h1>
 
                 {/* portrait — merges into paper, tilts with cursor */}
                 <motion.div
