@@ -26,7 +26,7 @@ function TermLine({ progress, index, children }) {
     return (
         <motion.p
             style={{ opacity, y }}
-            className={`font-mono text-[9px] md:text-xs tracking-[0.06em] ${index === TERM_LINES.length - 1 ? "text-paper" : "text-paper/55"}`}
+            className={`font-mono text-[9px] md:text-xs tracking-[0.06em] ${index === TERM_LINES.length - 1 ? "text-volt" : "text-paper/55"}`}
         >
             {children}
         </motion.p>
@@ -53,7 +53,7 @@ export default function FoldDevice() {
         >
             <div className="sticky top-0 h-screen flex flex-col items-center justify-center overflow-hidden px-5">
                 <div className="absolute top-20 left-5 md:top-12 md:left-10 font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim">
-                    03 — In the machine
+                    <span className="text-volt">03</span> — In the machine
                 </div>
                 <div className="absolute top-20 right-5 md:top-12 md:right-10 font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim text-right hidden sm:block">
                     manimate · unfold on scroll
@@ -63,6 +63,7 @@ export default function FoldDevice() {
                     <div style={{ perspective: 1500 }}>
                         <motion.div
                             data-testid="fold-device-screen"
+                            data-cursor="view"
                             style={{
                                 rotateX: fold,
                                 opacity: glow,

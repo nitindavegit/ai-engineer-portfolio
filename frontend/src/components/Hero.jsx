@@ -88,7 +88,7 @@ export default function Hero({ ready }) {
                             animate={state}
                             className="block"
                         >
-                            Engineer<span className="text-dim">.</span>
+                            Engineer<span className="text-volt">.</span>
                         </motion.span>
                     </span>
                 </h1>

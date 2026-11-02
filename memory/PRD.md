@@ -48,6 +48,17 @@ Create a portfolio for the job role "AI Engineering". White minimalistic design,
 - Image generation: first batch persisted fine; a later batch returned URLs that 403. If regenerating frames, verify with curl before wiring them in.
 - Pending from user: their real photo (swap Hero.jsx + TurnCard.jsx PORTRAIT), further UI tweaks.
 
+## Iteration 3 (user reference feedback, 2026-11-02)
+- Works = Mason-Taylor style: in-flow 16:9 images, clip-wipe reveal (variants on inner; IO trap fixed — never put whileInView on a 100%-clipped/translated element, observe a static parent instead), parallax + kenburns so no photo is static, alternating 74% alignment, volt arrow on hover.
+- Verris cursor: dot + difference ring + filled "VIEW ↗" circle on [data-cursor="view"].
+- Preloader: glyph-scramble decode of NITIN / DAVE + padded counter + volt hairline.
+- BigWord component (per-letter masked reveal, Mondragon) drives section headings: WORK / STACK / JOURNEY + footer.
+- TurnCard moved to right after Hero (photo spins during the first scrolls).
+- Manifesto words reveal blur(12px)→0 + opacity + y per word (Aperture).
+- CountUp component: stats (9.09/33/04/05) and 6,000 node count animate.
+- Third color added: electric cobalt `--volt` #2E2EFF (indices, periods, progress bar, terminal ✓, marquee asterisks).
+- IO-trap pattern to remember: whileInView on an element that starts fully hidden by its own clip-path or a parent's overflow → IntersectionObserver ratio stays 0 → never fires. Fix: observe a static parent, animate children via variants.
+
 ## Motion Specs
 - Masked reveals: y 110%→0, cubic-bezier(0.76,0,0.24,1), 1–1.1s, staggered
 - WhileInView reveals: once, amount 0.2–0.6, ease [0.22,1,0.36,1]

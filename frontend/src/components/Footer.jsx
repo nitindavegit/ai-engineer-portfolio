@@ -60,7 +60,7 @@ function AnimatedLetters({ text, serif = false, testid }) {
                         custom={i}
                         className={`inline-block will-change-transform ${serif ? "font-serifaccent italic normal-case tracking-normal font-normal" : ""}`}
                     >
-                        {c === " " ? " " : c}
+                        {c === " " ? " " : c}
                     </motion.span>
                 </span>
             ))}
@@ -76,7 +76,7 @@ export default function Footer() {
             className="px-5 md:px-10 pt-24 md:pt-40 pb-8 border-t border-line"
         >
             <div className="flex items-center gap-4 font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim mb-10 md:mb-16">
-                <span>07</span>
+                <span className="text-volt">07</span>
                 <span className="h-px flex-1 bg-line" />
                 <span>Contact</span>
             </div>
@@ -91,7 +91,7 @@ export default function Footer() {
                     <AnimatedLetters text="Let's build" testid="footer-line-0" />
                     <span className="flex items-baseline gap-[2vw]">
                         <AnimatedLetters text="something" serif testid="footer-line-1" />
-                        <span className="text-dim">.</span>
+                        <span className="text-volt">.</span>
                     </span>
                 </motion.h2>
 

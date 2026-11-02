@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import BigWord from "./BigWord";
 
 const CELLS = [
     {
@@ -50,11 +51,17 @@ export default function Bento() {
             data-testid="capabilities"
             className="px-5 md:px-10 py-24 md:py-40"
         >
-            <div className="flex items-center gap-4 font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim mb-10 md:mb-16">
-                <span>05</span>
+            <div className="flex items-center gap-4 font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim mb-6 md:mb-8">
+                <span className="text-volt">05</span>
                 <span className="h-px flex-1 bg-line" />
                 <span>Capabilities</span>
             </div>
+
+            <BigWord
+                text="Stack"
+                testid="bento-heading"
+                className="text-[22vw] md:text-[12vw] mb-10 md:mb-16"
+            />
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5">
                 {CELLS.map((c, i) => (
@@ -72,10 +79,10 @@ export default function Bento() {
                         className={`group border border-line p-7 md:p-10 flex flex-col justify-between ${c.span} ${c.min} transition-colors duration-500 hover:bg-ink hover:text-paper`}
                     >
                         <div className="flex items-start justify-between">
-                            <span className="font-mono text-[10px] md:text-xs tracking-[0.2em] text-dim group-hover:text-paper/60">
+                            <span className="font-mono text-[10px] md:text-xs tracking-[0.2em] text-dim group-hover:text-volt">
                                 /{c.n}
                             </span>
-                            <span className="font-mono text-[10px] md:text-xs tracking-[0.2em] text-dim opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            <span className="font-mono text-[10px] md:text-xs tracking-[0.2em] text-volt opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                                 ●
                             </span>
                         </div>

@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
+import CountUp from "./CountUp";
 
 const TEXT = [
     { t: "I" },
@@ -24,24 +25,26 @@ const TEXT = [
 ];
 
 const STATS = [
-    { k: "9.09", v: "CGPA — Computer Engineering" },
-    { k: "33", v: "Public repos on GitHub" },
-    { k: "04", v: "Agents per ByteBrief pipeline" },
-    { k: "05", v: "DeepLearning.AI courses completed" },
+    { v: 9.09, dec: 2, label: "CGPA — Computer Engineering" },
+    { v: 33, label: "Public repos on GitHub" },
+    { v: 4, pad: 2, label: "Agents per ByteBrief pipeline" },
+    { v: 5, pad: 2, label: "DeepLearning.AI courses completed" },
 ];
 
 function Word({ progress, range, children, accent }) {
-    const opacity = useTransform(progress, range, [0.07, 1]);
+    const opacity = useTransform(progress, range, [0.06, 1]);
+    const blur = useTransform(progress, range, ["blur(12px)", "blur(0px)"]);
+    const y = useTransform(progress, range, [12, 0]);
     return (
         <motion.span
-            style={{ opacity }}
+            style={{ opacity, filter: blur, y }}
             className={
                 accent
-                    ? "font-serifaccent italic tracking-normal"
-                    : undefined
+                    ? "inline-block font-serifaccent italic tracking-normal will-change-transform"
+                    : "inline-block will-change-transform"
             }
         >
-            {children}{" "}
+            {children} 
         </motion.span>
     );
 }
@@ -62,7 +65,7 @@ export default function About() {
             className="px-5 md:px-10 py-24 md:py-40"
         >
             <div className="flex items-center gap-4 font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim mb-10 md:mb-16">
-                <span>01</span>
+                <span className="text-volt">01</span>
                 <span className="h-px flex-1 bg-line" />
                 <span>About</span>
             </div>
@@ -99,7 +102,7 @@ export default function About() {
             >
                 {STATS.map((s, i) => (
                     <motion.div
-                        key={s.v}
+                        key={s.label}
                         initial={{ opacity: 0, y: 24 }}
                         animate={inView ? { opacity: 1, y: 0 } : {}}
                         transition={{
@@ -109,11 +112,16 @@ export default function About() {
                         }}
                         className="py-8 md:py-10 pr-6 border-b md:border-b-0 md:border-r border-line last:border-r-0 [&:nth-child(-n+2)]:border-b md:[&:nth-child(-n+2)]:border-b-0"
                     >
-                        <p className="font-display font-extrabold tracking-tightest text-4xl md:text-6xl">
-                            {s.k}
+                        <p className="font-display font-extrabold tracking-tightest text-4xl md:text-6xl tabular-nums">
+                            <CountUp
+                                to={s.v}
+                                decimals={s.dec || 0}
+                                pad={s.pad || 0}
+                                testid={`stat-${i}`}
+                            />
                         </p>
                         <p className="mt-2 font-mono text-[9px] md:text-[10px] tracking-[0.18em] uppercase text-dim">
-                            {s.v}
+                            {s.label}
                         </p>
                     </motion.div>
                 ))}

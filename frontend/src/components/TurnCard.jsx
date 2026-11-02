@@ -37,7 +37,7 @@ export default function TurnCard() {
                     <img
                         src={PORTRAIT}
                         alt="Nitin Dave"
-                        className="w-full h-full object-cover grayscale contrast-[1.06]"
+                        className="w-full h-full object-cover grayscale contrast-[1.06] kenburns"
                         draggable={false}
                     />
                     <span className="absolute bottom-3 left-3 font-mono text-[9px] tracking-[0.2em] uppercase text-white/80 mix-blend-difference">

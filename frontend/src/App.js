@@ -6,9 +6,9 @@ import Preloader from "./components/Preloader";
 import Cursor from "./components/Cursor";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
+import TurnCard from "./components/TurnCard";
 import Marquee from "./components/Marquee";
 import About from "./components/About";
-import TurnCard from "./components/TurnCard";
 import Works from "./components/Works";
 import FoldDevice from "./components/FoldDevice";
 import NeuralField from "./components/NeuralField";
@@ -42,7 +42,7 @@ function ScrollProgress() {
         <motion.div
             data-testid="scroll-progress"
             style={{ scaleX: scrollYProgress }}
-            className="fixed top-0 left-0 right-0 h-[2px] bg-ink z-[90] origin-left"
+            className="fixed top-0 left-0 right-0 h-[2px] bg-volt z-[90] origin-left"
         />
     );
 }
@@ -80,9 +80,9 @@ function App() {
 
                 <main>
                     <Hero ready={!loading} />
+                    <TurnCard />
                     <Marquee />
                     <About />
-                    <TurnCard />
                     <Works />
                     <FoldDevice />
                     <NeuralField />

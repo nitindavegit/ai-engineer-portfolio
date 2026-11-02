@@ -13,7 +13,8 @@ module.exports = {
                 paper: "#ffffff",
                 line: "#e7e7e4",
                 mute: "#f5f5f3",
-                dim: "#8a8a86"
+                dim: "#8a8a86",
+                volt: "#2E2EFF"
             },
             fontFamily: {
                 display: ['"Cabinet Grotesk"', 'ui-sans-serif', 'sans-serif'],
