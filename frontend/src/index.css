@@ -133,6 +133,54 @@ body {
     animation: kenburns 9s ease-in-out infinite alternate;
 }
 
+/* ---- stack cell figures ---- */
+@keyframes eq {
+    0%,
+    100% {
+        transform: scaleY(0.45);
+    }
+    50% {
+        transform: scaleY(1);
+    }
+}
+.eq-bar {
+    transform-origin: bottom;
+    animation: eq 1.6s ease-in-out infinite;
+    opacity: 0.8;
+}
+
+@keyframes logline {
+    0% {
+        opacity: 0;
+        transform: translateX(-4px);
+    }
+    10%,
+    55% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(2px);
+    }
+}
+.logline {
+    opacity: 0;
+    animation: logline 3.6s linear infinite;
+}
+
+@keyframes sweep {
+    0% {
+        transform: translateY(-110%);
+    }
+    100% {
+        transform: translateY(320%);
+    }
+}
+.sweep-block {
+    animation: sweep 2.4s ease-in-out infinite;
+}
+
 /* ---- nav underline ---- */
 .nav-link {
     position: relative;
@@ -166,7 +214,10 @@ body {
     .spin-slow,
     .pulse-dot,
     .drift-down,
-    .kenburns {
+    .kenburns,
+    .eq-bar,
+    .logline,
+    .sweep-block {
         animation: none;
     }
 }

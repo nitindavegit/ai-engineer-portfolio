@@ -48,7 +48,12 @@ Create a portfolio for the job role "AI Engineering". White minimalistic design,
 - Image generation: first batch persisted fine; a later batch returned URLs that 403. If regenerating frames, verify with curl before wiring them in.
 - Pending from user: their real photo (swap Hero.jsx + TurnCard.jsx PORTRAIT), further UI tweaks.
 
-## Iteration 4 (2026-11-02)
+## Iteration 5 (2026-11-02)
+- Cursor is now ALWAYS the plain difference-blend circle + single ↗ arrow (no dot/ring/text modes); scales up on interactive elements; auto-inverts on every background.
+- Foldable phone section removed entirely (file deleted); sections renumbered 01–06.
+- Stack bento cells each carry a live contextual figure (all currentColor so they invert on hover): pulsing agent node graph, cycling typewriter, rotating HTTP request log, animated loss-descent bars, shimmering device outline. Cells reveal with blur+y stagger.
+- Journey is a scroll timeline: volt progress line draws down the rail with scroll (scaleY from section progress), node dots ignite volt as each row enters the reading zone, rows blur-in.
+- Pending from user: real photo (Hero.jsx + TurnCard.jsx PORTRAIT).
 - Preloader slowed to ~4.2s: plateau-eased counter, boot lines ("init portfolio.kernel" → "mounting agents — adk · crewai" → "decoding identity" → "ready ✓") with blinking volt block cursor, glyph-scramble decode of NITIN/DAVE.
 - Cursor rebuilt to Verris spec: view-mode = 92px circle (bg-white + mix-blend-difference) with a white ArrowUpRight in a sibling difference layer — auto-inverts on any background (white circle/black arrow on dark, black circle/white arrow on light). No text.
 - Hero headline now per-letter Mondragon reveal (y+rotate stagger) on AI / ENGINEER.

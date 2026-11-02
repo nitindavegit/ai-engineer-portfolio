@@ -10,7 +10,6 @@ import TurnCard from "./components/TurnCard";
 import Marquee from "./components/Marquee";
 import About from "./components/About";
 import Works from "./components/Works";
-import FoldDevice from "./components/FoldDevice";
 import NeuralField from "./components/NeuralField";
 import BlurWords from "./components/BlurWords";
 import Bento from "./components/Bento";
@@ -84,7 +83,6 @@ function App() {
                     <Marquee />
                     <About />
                     <Works />
-                    <FoldDevice />
                     <NeuralField />
                     <BlurWords />
                     <Bento />

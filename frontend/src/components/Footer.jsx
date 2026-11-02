@@ -76,7 +76,7 @@ export default function Footer() {
             className="px-5 md:px-10 pt-24 md:pt-40 pb-8 border-t border-line"
         >
             <div className="flex items-center gap-4 font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim mb-10 md:mb-16">
-                <span className="text-volt">07</span>
+                <span className="text-volt">06</span>
                 <span className="h-px flex-1 bg-line" />
                 <span>Contact</span>
             </div>
