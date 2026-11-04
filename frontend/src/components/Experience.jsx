@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { motion, useScroll, useInView } from "framer-motion";
+import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import BigWord from "./BigWord";
 
 const ROLES = [
@@ -32,6 +32,7 @@ const ROLES = [
 function Row({ r, i }) {
     const ref = useRef(null);
     const active = useInView(ref, { amount: 0.6 });
+    const fromLeft = i % 2 === 0;
 
     return (
         <div
@@ -39,7 +40,6 @@ function Row({ r, i }) {
             data-testid={`experience-row-${i}`}
             className="group relative pl-7 md:pl-10 border-t border-line py-7 md:py-9 transition-colors duration-300 hover:bg-mute"
         >
-            {/* node on the rail — ignites when the row reaches the reading zone */}
             <motion.span
                 aria-hidden="true"
                 animate={{
@@ -51,10 +51,10 @@ function Row({ r, i }) {
                 className="absolute left-[-4.5px] top-9 md:top-11 w-2 h-2 rounded-full border"
             />
             <motion.div
-                initial={{ opacity: 0, y: 24, filter: "blur(6px)" }}
-                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                initial={{ opacity: 0, x: fromLeft ? -56 : 56, filter: "blur(6px)" }}
+                whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
                 viewport={{ once: true, amount: 0.35 }}
-                transition={{ duration: 0.75, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.85, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
                 className="grid grid-cols-12 gap-2 md:gap-6 items-baseline"
             >
                 <span className="col-span-12 md:col-span-3 font-mono text-[10px] md:text-xs tracking-[0.18em] uppercase text-dim">
@@ -80,12 +80,13 @@ export default function Experience() {
         target: listRef,
         offset: ["start 0.75", "end 0.55"],
     });
+    const dotTop = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
     return (
         <section
             id="experience"
             data-testid="experience"
-            className="px-5 md:px-10 py-24 md:py-40"
+            className="px-5 md:px-10 py-24 md:py-40 overflow-hidden"
         >
             <div className="flex items-center gap-4 font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim mb-6 md:mb-8">
                 <span className="text-volt">05</span>
@@ -100,7 +101,6 @@ export default function Experience() {
             />
 
             <div ref={listRef} className="relative border-b border-line">
-                {/* timeline rail + volt progress line */}
                 <div
                     aria-hidden="true"
                     className="absolute left-0 top-0 bottom-0 w-px bg-line"
@@ -110,6 +110,13 @@ export default function Experience() {
                     data-testid="journey-progress"
                     style={{ scaleY: scrollYProgress }}
                     className="absolute left-0 top-0 bottom-0 w-px bg-volt origin-top"
+                />
+                {/* traveling node that rides the rail with scroll */}
+                <motion.span
+                    aria-hidden="true"
+                    data-testid="journey-traveler"
+                    style={{ top: dotTop }}
+                    className="absolute left-[-4px] -mt-1 w-2 h-2 rounded-full bg-volt shadow-[0_0_14px_rgba(46,46,255,0.65)]"
                 />
                 {ROLES.map((r, i) => (
                     <Row key={r.org} r={r} i={i} />

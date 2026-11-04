@@ -131,6 +131,19 @@ export default function Works() {
                             <p className="mt-3 md:mt-4 max-w-md font-body text-sm text-ink/60">
                                 {p.desc}
                             </p>
+                            {p.demo && (
+                                <span
+                                    data-testid={`work-demo-${p.id}`}
+                                    className="inline-flex items-center gap-1 mt-3 font-mono text-[10px] tracking-[0.18em] uppercase text-volt"
+                                    onClick={(e) => {
+                                        e.preventDefault();
+                                        e.stopPropagation();
+                                        window.open(p.demo, "_blank");
+                                    }}
+                                >
+                                    Watch demo ↗
+                                </span>
+                            )}
                             <div className={`mt-6 md:mt-10 md:w-[74%] ${i % 2 ? "md:ml-auto" : ""}`}>
                                 <WorkImage src={p.img} alt={p.title} />
                             </div>

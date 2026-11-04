@@ -1,8 +1,8 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
+import { getFrameSet, frameUrl } from "../config";
 
-const PORTRAIT =
-    "https://static.prod-images.emergentagent.com/jobs/4c5c591a-b48f-48c9-b0be-80621eba5742/images/20cb3e17688005336bc032e14d9638a123472941d4ea6358846c609e536c2e95.jpeg";
+const CARD_IMG = frameUrl(getFrameSet(), 59);
 
 export default function TurnCard() {
     const ref = useRef(null);
@@ -35,7 +35,7 @@ export default function TurnCard() {
                     data-testid="turn-card-photo"
                 >
                     <img
-                        src={PORTRAIT}
+                        src={CARD_IMG}
                         alt="Nitin Dave"
                         className="w-full h-full object-cover grayscale contrast-[1.06] kenburns"
                         draggable={false}

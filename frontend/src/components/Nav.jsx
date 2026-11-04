@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import Asterisk from "./Asterisk";
+import LogoMark3D from "./LogoMark3D";
 
 const LINKS = [
     { label: "About", href: "#about" },
@@ -36,20 +36,22 @@ export default function Nav() {
     return (
         <header
             data-testid="nav"
-            className="fixed top-0 left-0 right-0 z-[85] mix-blend-difference text-white"
+            className="fixed top-0 left-0 right-0 z-[85]"
         >
-            <nav className="flex items-center justify-between px-5 md:px-10 py-5 md:py-6">
+            <nav className="flex items-center justify-between px-5 md:px-10 py-4 md:py-5">
                 <button
                     data-testid="nav-home-btn"
                     onClick={() => scrollTo(0)}
                     className="flex items-center gap-2.5 font-mono text-[11px] md:text-xs tracking-[0.2em] uppercase"
                     aria-label="Back to top"
                 >
-                    <Asterisk className="w-3.5 h-3.5 spin-slow" />
-                    <span>Nitin Dave</span>
+                    <span className="-my-2">
+                        <LogoMark3D size={38} />
+                    </span>
+                    <span className="mix-blend-difference text-white">Nitin Dave</span>
                 </button>
 
-                <div className="hidden md:flex items-center gap-8 font-mono text-[11px] tracking-[0.2em] uppercase">
+                <div className="hidden md:flex items-center gap-8 font-mono text-[11px] tracking-[0.2em] uppercase mix-blend-difference text-white">
                     {LINKS.map((l) => (
                         <a
                             key={l.href}
@@ -66,7 +68,7 @@ export default function Nav() {
                     ))}
                 </div>
 
-                <div className="flex items-center gap-4 font-mono text-[11px] tracking-[0.2em] uppercase">
+                <div className="flex items-center gap-4 font-mono text-[11px] tracking-[0.2em] uppercase mix-blend-difference text-white">
                     <span data-testid="nav-clock" className="hidden sm:inline text-white/70">
                         IST {time}
                     </span>

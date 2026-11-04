@@ -1,6 +1,24 @@
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+
+function CursorArrow() {
+    return (
+        <svg
+            viewBox="0 0 72 72"
+            className="w-10 h-10"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="7"
+            strokeLinecap="square"
+            strokeLinejoin="miter"
+            aria-hidden="true"
+        >
+            <path d="M22 50 L50 22" />
+            <path d="M50 22 L50 40" />
+            <path d="M50 22 L32 22" />
+        </svg>
+    );
+}
 
 export default function Cursor() {
     const [enabled, setEnabled] = useState(false);
@@ -20,7 +38,7 @@ export default function Cursor() {
         };
         const over = (e) => {
             setHovering(
-                !!e.target.closest('a, button, [data-hover], [data-cursor="view"]')
+                !!e.target.closest('a, button, [data-hover], [data-cursor="view"], input, textarea, label')
             );
         };
         window.addEventListener("mousemove", move);
@@ -44,7 +62,7 @@ export default function Cursor() {
                 animate={{ scale: hovering ? 1.18 : 0.85 }}
                 transition={{ type: "spring", stiffness: 240, damping: 19 }}
             />
-            {/* single arrow — white with difference blend, always opposes the circle */}
+            {/* hand-drawn arrow — white with difference blend, always opposes the circle */}
             <motion.div
                 data-testid="custom-cursor-arrow"
                 aria-hidden="true"
@@ -53,7 +71,7 @@ export default function Cursor() {
                 animate={{ scale: hovering ? 1.18 : 0.85, rotate: hovering ? 0 : -12 }}
                 transition={{ type: "spring", stiffness: 240, damping: 19 }}
             >
-                <ArrowUpRight className="w-6 h-6" strokeWidth={1.5} />
+                <CursorArrow />
             </motion.div>
         </>
     );

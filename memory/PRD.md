@@ -48,7 +48,16 @@ Create a portfolio for the job role "AI Engineering". White minimalistic design,
 - Image generation: first batch persisted fine; a later batch returned URLs that 403. If regenerating frames, verify with curl before wiring them in.
 - Pending from user: their real photo (swap Hero.jsx + TurnCard.jsx PORTRAIT), further UI tweaks.
 
-## Iteration 5 (2026-11-02)
+## Iteration 6 (2026-11-04) — user's real content round
+- Hero = scroll-scrubbed frame sequence: 117 frames per set (downscaled 2880x5120 → 640px q68) at /public/frames/v1 + /v3, canvas cover-draw, rAF scrub tied to 230vh pinned hero; config in src/config.js (DEFAULT_FRAME_SET), dev toggle ?set=v1|?set=v3; first 8 frames load eagerly, rest after window load. TurnCard uses frame 59 of the active set.
+- Cursor: hand-drawn SVG NE arrow (paths M22 50 L50 22 + two 18-unit arms, stroke 7, square caps) inside 72px difference-blend circle — everywhere, scales on interactive hover. No lucide icon.
+- Vitrum note: npm pkg was unpublished (2026-07) — built LogoMark3D instead: three.js cobalt-lacquer asterisk (RoomEnvironment, clearcoat) in nav. Nav blend restructured: per-element mix-blend-difference (blending the header would invert the blue logo to yellow).
+- Stack: cells flip in (rotateX+y+blur), per-column scroll parallax drift, hover lift + shadow, figures retained.
+- Journey: rows slide in alternating sides + blur; traveling volt dot rides the rail (top = section progress). Experience section has overflow-hidden (x slide-ins caused 36px mobile overflow).
+- Content: availability "Open to internships & full-time — '27", locations "Surat → Hyderabad · Bengaluru · GIFT City", X (@NitinDave77) + Kaggle added, phone removed, footer note updated, "Watch demo ↗" support in Works (p.demo — awaiting YouTube URLs from user).
+- Contact form (Footer): name/email/message → POST /api/contact → Mongo backup + Resend-managed email to OWNER_EMAIL (nitindave2111@gmail.com), rate-limited 5/h/IP, full guardrail gate. Tested live — email_id returned (real email delivered).
+- Backend .env: EMERGENT_EMAIL_KEY, EMAIL_FROM_NAME, EMAIL_REPLY_TO, OWNER_EMAIL. httpx installed.
+- Still pending from user: YouTube demo URLs, achievements list, final portrait choice between v1/v3.
 - Cursor is now ALWAYS the plain difference-blend circle + single ↗ arrow (no dot/ring/text modes); scales up on interactive elements; auto-inverts on every background.
 - Foldable phone section removed entirely (file deleted); sections renumbered 01–06.
 - Stack bento cells each carry a live contextual figure (all currentColor so they invert on hover): pulsing agent node graph, cycling typewriter, rotating HTTP request log, animated loss-descent bars, shimmering device outline. Cells reveal with blur+y stagger.

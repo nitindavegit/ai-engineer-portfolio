@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import BigWord from "./BigWord";
 
 function AgentGraph() {
@@ -125,6 +125,7 @@ const CELLS = [
         span: "md:col-span-7",
         min: "md:min-h-[320px]",
         fig: "graph",
+        drift: -16,
     },
     {
         n: "02",
@@ -134,6 +135,7 @@ const CELLS = [
         span: "md:col-span-5",
         min: "md:min-h-[320px]",
         fig: "type",
+        drift: 22,
     },
     {
         n: "03",
@@ -143,6 +145,7 @@ const CELLS = [
         span: "md:col-span-4",
         min: "md:min-h-[260px]",
         fig: "log",
+        drift: -12,
     },
     {
         n: "04",
@@ -152,6 +155,7 @@ const CELLS = [
         span: "md:col-span-4",
         min: "md:min-h-[260px]",
         fig: "bars",
+        drift: 14,
     },
     {
         n: "05",
@@ -161,10 +165,58 @@ const CELLS = [
         span: "md:col-span-4",
         min: "md:min-h-[260px]",
         fig: "device",
+        drift: -20,
     },
 ];
 
+function Cell({ c, i, progress }) {
+    const Fig = FIGURES[c.fig];
+    const y = useTransform(progress, [0, 1], [c.drift, -c.drift]);
+    return (
+        <motion.div
+            data-testid={`capability-cell-${c.n}`}
+            initial={{ opacity: 0, y: 64, rotateX: 16, filter: "blur(8px)" }}
+            whileInView={{ opacity: 1, y: 0, rotateX: 0, filter: "blur(0px)" }}
+            viewport={{ once: true, amount: 0.2 }}
+            whileHover={{ y: -8 }}
+            transition={{
+                duration: 0.85,
+                delay: (i % 3) * 0.09,
+                ease: [0.22, 1, 0.36, 1],
+            }}
+            style={{ y, transformPerspective: 900 }}
+            className={`group border border-line bg-paper p-7 md:p-10 flex flex-col justify-between ${c.span} ${c.min} transition-colors duration-500 hover:bg-ink hover:text-paper hover:shadow-2xl will-change-transform`}
+        >
+            <div className="flex items-start justify-between gap-4">
+                <span className="font-mono text-[10px] md:text-xs tracking-[0.2em] text-dim group-hover:text-volt">
+                    /{c.n}
+                </span>
+                <div className="text-ink/70 group-hover:text-paper/80 transition-colors duration-500">
+                    <Fig />
+                </div>
+            </div>
+            <div className="mt-12 md:mt-20">
+                <h3 className="font-display font-bold uppercase tracking-tightest text-2xl md:text-4xl leading-[0.95]">
+                    {c.title}
+                </h3>
+                <p className="mt-4 max-w-md font-body text-sm leading-relaxed text-ink/60 group-hover:text-paper/70">
+                    {c.desc}
+                </p>
+                <p className="mt-5 font-mono text-[9px] md:text-[10px] tracking-[0.18em] uppercase text-dim group-hover:text-paper/50">
+                    {c.tags}
+                </p>
+            </div>
+        </motion.div>
+    );
+}
+
 export default function Bento() {
+    const gridRef = useRef(null);
+    const { scrollYProgress } = useScroll({
+        target: gridRef,
+        offset: ["start end", "end start"],
+    });
+
     return (
         <section
             id="capabilities"
@@ -183,45 +235,10 @@ export default function Bento() {
                 className="text-[22vw] md:text-[12vw] mb-10 md:mb-16"
             />
 
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5">
-                {CELLS.map((c, i) => {
-                    const Fig = FIGURES[c.fig];
-                    return (
-                        <motion.div
-                            key={c.n}
-                            data-testid={`capability-cell-${c.n}`}
-                            initial={{ opacity: 0, y: 36, filter: "blur(8px)" }}
-                            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                            viewport={{ once: true, amount: 0.2 }}
-                            transition={{
-                                duration: 0.8,
-                                delay: (i % 3) * 0.09,
-                                ease: [0.22, 1, 0.36, 1],
-                            }}
-                            className={`group border border-line p-7 md:p-10 flex flex-col justify-between ${c.span} ${c.min} transition-colors duration-500 hover:bg-ink hover:text-paper`}
-                        >
-                            <div className="flex items-start justify-between gap-4">
-                                <span className="font-mono text-[10px] md:text-xs tracking-[0.2em] text-dim group-hover:text-volt">
-                                    /{c.n}
-                                </span>
-                                <div className="text-ink/70 group-hover:text-paper/80 transition-colors duration-500">
-                                    <Fig />
-                                </div>
-                            </div>
-                            <div className="mt-12 md:mt-20">
-                                <h3 className="font-display font-bold uppercase tracking-tightest text-2xl md:text-4xl leading-[0.95]">
-                                    {c.title}
-                                </h3>
-                                <p className="mt-4 max-w-md font-body text-sm leading-relaxed text-ink/60 group-hover:text-paper/70">
-                                    {c.desc}
-                                </p>
-                                <p className="mt-5 font-mono text-[9px] md:text-[10px] tracking-[0.18em] uppercase text-dim group-hover:text-paper/50">
-                                    {c.tags}
-                                </p>
-                            </div>
-                        </motion.div>
-                    );
-                })}
+            <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5">
+                {CELLS.map((c, i) => (
+                    <Cell key={c.n} c={c} i={i} progress={scrollYProgress} />
+                ))}
             </div>
         </section>
     );
