@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { motion, useScroll, useMotionValue, useSpring } from "framer-motion";
+import { motion, useScroll, useTransform, useMotionValue, useSpring } from "framer-motion";
 import Asterisk from "./Asterisk";
 import { getFrameSet, frameUrl, FRAME_COUNT } from "../config";
 
@@ -45,16 +45,6 @@ function FrameScrub({ progressRef, setName }) {
     const drawnRef = useRef(-1);
 
     useEffect(() => {
-        const start = () => {
-            const imgs = new Array(FRAME_COUNT);
-            for (let i = 0; i < FRAME_COUNT; i++) {
-                const im = new Image();
-                im.src = frameUrl(setName, i);
-                imgs[i] = im;
-            }
-            imagesRef.current = imgs;
-            drawnRef.current = -1;
-        };
         // first frames immediately so the hero isn't empty; bulk after load
         const early = new Array(FRAME_COUNT);
         for (let i = 0; i < 8; i++) {
@@ -63,6 +53,7 @@ function FrameScrub({ progressRef, setName }) {
             early[i] = im;
         }
         imagesRef.current = early;
+        drawnRef.current = -1;
         let t;
         const begin = () => {
             t = setTimeout(() => {
@@ -154,6 +145,12 @@ export default function Hero({ ready }) {
     );
     const setName = getFrameSet();
 
+    // choreography: headline shrinks & fades while frames grow, then returns
+    const titleScale = useTransform(scrollYProgress, [0, 0.42, 0.72, 1], [1, 0.6, 0.6, 1]);
+    const titleOpacity = useTransform(scrollYProgress, [0, 0.32, 0.72, 1], [1, 0.16, 0.16, 1]);
+    const titleX = useTransform(scrollYProgress, [0, 0.42, 0.72, 1], ["0vw", "-7vw", "-7vw", "0vw"]);
+    const frameScale = useTransform(scrollYProgress, [0, 0.5, 1], [1, 1.22, 1.1]);
+
     // interactive frame tilt
     const rxc = useMotionValue(0);
     const ryc = useMotionValue(0);
@@ -191,32 +188,42 @@ export default function Hero({ ready }) {
                         </span>
                     </motion.div>
 
-                    <motion.h1
-                        initial="hidden"
-                        animate={state}
-                        className="relative z-10 font-display font-extrabold uppercase leading-[0.82] tracking-tightest text-[18vw] md:text-[17.5vw]"
-                    >
-                        <span className="block" data-testid="hero-line-ai">
-                            <HeroLetters text="AI" offset={0} />
-                            <span className="inline-block overflow-hidden align-bottom pb-[0.05em] -mb-[0.05em]">
-                                <motion.span variants={letterVar} custom={2} className="inline-block">
-                                    <Asterisk className="w-[9vw] h-[9vw] md:w-[6vw] md:h-[6vw] ml-[1.5vw] -mt-[1vw] spin-slow" />
-                                </motion.span>
-                            </span>
-                        </span>
-                        <span className="block" data-testid="hero-line-engineer">
-                            <HeroLetters text="ENGINEER" offset={3} />
-                            <span className="inline-block overflow-hidden align-bottom pb-[0.05em] -mb-[0.05em]">
-                                <motion.span variants={letterVar} custom={11} className="inline-block text-volt">
-                                    .
-                                </motion.span>
-                            </span>
-                        </span>
-                    </motion.h1>
-
-                    {/* scroll-scrubbed frame sequence — merges into paper, tilts with cursor */}
                     <motion.div
-                        style={{ rotateX: rx, rotateY: ry, transformPerspective: 1200 }}
+                        style={{
+                            scale: titleScale,
+                            x: titleX,
+                            opacity: titleOpacity,
+                            transformOrigin: "left center",
+                        }}
+                        className="will-change-transform"
+                    >
+                        <motion.h1
+                            initial="hidden"
+                            animate={state}
+                            className="relative z-10 font-display font-extrabold uppercase leading-[0.82] tracking-tightest text-[18vw] md:text-[17.5vw]"
+                        >
+                            <span className="block" data-testid="hero-line-ai">
+                                <HeroLetters text="AI" offset={0} />
+                                <span className="inline-block overflow-hidden align-bottom pb-[0.05em] -mb-[0.05em]">
+                                    <motion.span variants={letterVar} custom={2} className="inline-block">
+                                        <Asterisk className="w-[9vw] h-[9vw] md:w-[6vw] md:h-[6vw] ml-[1.5vw] -mt-[1vw] spin-slow" />
+                                    </motion.span>
+                                </span>
+                            </span>
+                            <span className="block" data-testid="hero-line-engineer">
+                                <HeroLetters text="ENGINEER" offset={3} />
+                                <span className="inline-block overflow-hidden align-bottom pb-[0.05em] -mb-[0.05em]">
+                                    <motion.span variants={letterVar} custom={11} className="inline-block text-volt">
+                                        .
+                                    </motion.span>
+                                </span>
+                            </span>
+                        </motion.h1>
+                    </motion.div>
+
+                    {/* scroll-scrubbed frame sequence — merges into paper, tilts with cursor, grows with scroll */}
+                    <motion.div
+                        style={{ rotateX: rx, rotateY: ry, scale: frameScale, transformPerspective: 1200 }}
                         className="pointer-events-none relative z-0 mt-8 w-full h-[44vh] md:mt-0 md:absolute md:right-[2%] md:top-[5%] md:h-[88vh] md:w-[36vw] will-change-transform"
                         data-testid="hero-portrait"
                     >

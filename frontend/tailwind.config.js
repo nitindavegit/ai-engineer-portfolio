@@ -10,9 +10,9 @@ module.exports = {
         extend: {
             colors: {
                 ink: "#050505",
-                paper: "#ffffff",
-                line: "#e7e7e4",
-                mute: "#f5f5f3",
+                paper: "#faf7f3",
+                line: "#e9e3dc",
+                mute: "#f2ede6",
                 dim: "#8a8a86",
                 volt: "#2E2EFF"
             },

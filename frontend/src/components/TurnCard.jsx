@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { getFrameSet, frameUrl } from "../config";
 
-const CARD_IMG = frameUrl(getFrameSet(), 59);
+const CARD_IMG = frameUrl(getFrameSet(), 9);
 
 export default function TurnCard() {
     const ref = useRef(null);

@@ -48,7 +48,14 @@ Create a portfolio for the job role "AI Engineering". White minimalistic design,
 - Image generation: first batch persisted fine; a later batch returned URLs that 403. If regenerating frames, verify with curl before wiring them in.
 - Pending from user: their real photo (swap Hero.jsx + TurnCard.jsx PORTRAIT), further UI tweaks.
 
-## Iteration 7 (2026-11-04)
+## Iteration 8 (2026-11-04)
+- v3 is the default frame set (config.js DEFAULT_FRAME_SET); frames stay in COLOR; page background warmed to #faf7f3 (line #e9e3dc, mute #f2ede6) to harmonize with the frames' deep-red backdrop.
+- Hero choreography: headline scales 1→0.6/fades to ghost/slides left while frames scale up to 1.22 during the scrub, then both return at the end of the pin.
+- About manifesto is now PINNED (240vh): screen holds while words regenerate blur→sharp ("Hold — the sentence is forming" hint), body copy fades in at the end, then release.
+- Real screen recordings live in Works (public/videos/*.mp4, ~1MB each, identified by extracted thumbnails): clauseiq/jobwise/bytebrief/manimate; video plays on inView, pauses offscreen, poster = old mockup image.
+- Recognition band in Journey: Google Agentic AI Program, Frontend Internship, Techfest Event Lead (no fabricated dates). Google cert removed from timeline to avoid duplication.
+- TurnCard still frame = v3 frame 010 (strong close-up).
+- Pending from user: verdict on color vs B/W (currently color), final portrait photo if different.
 - Frames now render in COLOR (grayscale/multiply removed from .portrait-merge and TurnCard; mask fade kept). Awaiting user verdict vs the B/W look.
 - Demo links live: ClauseIQ/JobWise/ByteBrief → YouTube, Manimate → LinkedIn post (lnkd.in short link).
 - Certs corrected: Google 5-day Agentic AI Program (2026) + NPTEL Certification (2025) replaced DeepLearning.AI/PW rows; About stat now "02 AI certifications & programs". NOTE: user clarified they do NOT hold the Deep Learning Specialization (resume extraction was wrong). Years for the two certs are assumed — confirm with user.

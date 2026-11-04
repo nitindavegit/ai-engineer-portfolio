@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import BigWord from "./BigWord";
+import Asterisk from "./Asterisk";
 
 const ROLES = [
     {
@@ -16,16 +17,25 @@ const ROLES = [
         note: "Surat — CGPA 9.09.",
     },
     {
-        years: "2026",
-        role: "Agentic AI Program",
-        org: "Google",
-        note: "Five-day intensive on building agents.",
-    },
-    {
         years: "2025",
         role: "NPTEL Certification",
         org: "NPTEL",
         note: "Certified coursework completed.",
+    },
+];
+
+const RECOG = [
+    {
+        title: "Google Agentic AI Program",
+        sub: "Five-day intensive — hands-on agent builds",
+    },
+    {
+        title: "Frontend Internship",
+        sub: "Shipped production UI",
+    },
+    {
+        title: "Techfest Event Lead",
+        sub: "Led a flagship college techfest event",
     },
 ];
 
@@ -111,7 +121,6 @@ export default function Experience() {
                     style={{ scaleY: scrollYProgress }}
                     className="absolute left-0 top-0 bottom-0 w-px bg-volt origin-top"
                 />
-                {/* traveling node that rides the rail with scroll */}
                 <motion.span
                     aria-hidden="true"
                     data-testid="journey-traveler"
@@ -120,6 +129,31 @@ export default function Experience() {
                 />
                 {ROLES.map((r, i) => (
                     <Row key={r.org} r={r} i={i} />
+                ))}
+            </div>
+
+            <p className="mt-14 md:mt-20 mb-6 font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim">
+                Recognition
+            </p>
+            <div className="grid md:grid-cols-3 gap-px bg-line border border-line">
+                {RECOG.map((r, i) => (
+                    <motion.div
+                        key={r.title}
+                        data-testid={`recog-${i}`}
+                        initial={{ opacity: 0, y: 28, filter: "blur(6px)" }}
+                        whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                        viewport={{ once: true, amount: 0.3 }}
+                        transition={{ duration: 0.7, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                        className="group bg-paper p-7 md:p-8 transition-colors duration-500 hover:bg-ink hover:text-paper"
+                    >
+                        <Asterisk className="w-3.5 h-3.5 text-volt mb-5 spin-slow" />
+                        <p className="font-display font-bold uppercase tracking-tightest text-lg md:text-xl leading-tight">
+                            {r.title}
+                        </p>
+                        <p className="mt-2 font-mono text-[9px] md:text-[10px] tracking-[0.16em] uppercase text-dim group-hover:text-paper/60">
+                            {r.sub}
+                        </p>
+                    </motion.div>
                 ))}
             </div>
         </section>

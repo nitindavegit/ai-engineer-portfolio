@@ -1,7 +1,7 @@
 export const FRAME_COUNT = 117;
 
 // Dev toggle: override with ?set=v1 or ?set=v3 in the URL. Default lives here.
-export const DEFAULT_FRAME_SET = "v1";
+export const DEFAULT_FRAME_SET = "v3";
 
 export function getFrameSet() {
     if (typeof window === "undefined") return DEFAULT_FRAME_SET;
