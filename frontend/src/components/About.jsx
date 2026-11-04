@@ -28,7 +28,7 @@ const STATS = [
     { v: 9.09, dec: 2, label: "CGPA — Computer Engineering" },
     { v: 33, label: "Public repos on GitHub" },
     { v: 4, pad: 2, label: "Agents per ByteBrief pipeline" },
-    { v: 5, pad: 2, label: "DeepLearning.AI courses completed" },
+    { v: 2, pad: 2, label: "AI certifications & programs" },
 ];
 
 function Word({ progress, range, children, accent }) {

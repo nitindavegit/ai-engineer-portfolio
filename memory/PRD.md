@@ -48,7 +48,11 @@ Create a portfolio for the job role "AI Engineering". White minimalistic design,
 - Image generation: first batch persisted fine; a later batch returned URLs that 403. If regenerating frames, verify with curl before wiring them in.
 - Pending from user: their real photo (swap Hero.jsx + TurnCard.jsx PORTRAIT), further UI tweaks.
 
-## Iteration 6 (2026-11-04) — user's real content round
+## Iteration 7 (2026-11-04)
+- Frames now render in COLOR (grayscale/multiply removed from .portrait-merge and TurnCard; mask fade kept). Awaiting user verdict vs the B/W look.
+- Demo links live: ClauseIQ/JobWise/ByteBrief → YouTube, Manimate → LinkedIn post (lnkd.in short link).
+- Certs corrected: Google 5-day Agentic AI Program (2026) + NPTEL Certification (2025) replaced DeepLearning.AI/PW rows; About stat now "02 AI certifications & programs". NOTE: user clarified they do NOT hold the Deep Learning Specialization (resume extraction was wrong). Years for the two certs are assumed — confirm with user.
+- Project images still AI-generated stand-ins; waiting for real screenshots/MP4 recordings from user.
 - Hero = scroll-scrubbed frame sequence: 117 frames per set (downscaled 2880x5120 → 640px q68) at /public/frames/v1 + /v3, canvas cover-draw, rAF scrub tied to 230vh pinned hero; config in src/config.js (DEFAULT_FRAME_SET), dev toggle ?set=v1|?set=v3; first 8 frames load eagerly, rest after window load. TurnCard uses frame 59 of the active set.
 - Cursor: hand-drawn SVG NE arrow (paths M22 50 L50 22 + two 18-unit arms, stroke 7, square caps) inside 72px difference-blend circle — everywhere, scales on interactive hover. No lucide icon.
 - Vitrum note: npm pkg was unpublished (2026-07) — built LogoMark3D instead: three.js cobalt-lacquer asterisk (RoomEnvironment, clearcoat) in nav. Nav blend restructured: per-element mix-blend-difference (blending the header would invert the blue logo to yellow).

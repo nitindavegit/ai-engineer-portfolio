@@ -17,15 +17,15 @@ const ROLES = [
     },
     {
         years: "2026",
-        role: "Deep Learning Specialization",
-        org: "DeepLearning.AI",
-        note: "Five courses — CNNs, RNNs, transformers.",
+        role: "Agentic AI Program",
+        org: "Google",
+        note: "Five-day intensive on building agents.",
     },
     {
         years: "2025",
-        role: "DSA in C++",
-        org: "PW Skills",
-        note: "Data structures & algorithms certification.",
+        role: "NPTEL Certification",
+        org: "NPTEL",
+        note: "Certified coursework completed.",
     },
 ];
 
