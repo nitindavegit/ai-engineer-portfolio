@@ -34,57 +34,61 @@ export default function Nav() {
     }, []);
 
     return (
-        <header
-            data-testid="nav"
-            className="fixed top-0 left-0 right-0 z-[85]"
-        >
-            <nav className="flex items-center justify-between px-5 md:px-10 py-4 md:py-5">
-                <button
-                    data-testid="nav-home-btn"
-                    onClick={() => scrollTo(0)}
-                    className="flex items-center gap-2.5 font-mono text-[11px] md:text-xs tracking-[0.2em] uppercase"
-                    aria-label="Back to top"
-                >
-                    <span className="-my-2">
-                        <LogoMark3D size={38} />
-                    </span>
-                    <span className="mix-blend-difference text-white">Nitin Dave</span>
-                </button>
+        <>
+            {/* 3D cobalt mark lives outside the blended header so it keeps its color */}
+            <div className="fixed top-[11px] md:top-[13px] left-5 md:left-10 z-[86] pointer-events-none">
+                <LogoMark3D size={36} />
+            </div>
 
-                <div className="hidden md:flex items-center gap-8 font-mono text-[11px] tracking-[0.2em] uppercase mix-blend-difference text-white">
-                    {LINKS.map((l) => (
+            <header
+                data-testid="nav"
+                className="fixed top-0 left-0 right-0 z-[85] mix-blend-difference text-white"
+            >
+                <nav className="flex items-center justify-between px-5 md:px-10 py-4 md:py-5">
+                    <button
+                        data-testid="nav-home-btn"
+                        onClick={() => scrollTo(0)}
+                        className="flex items-center pl-12 font-mono text-[11px] md:text-xs tracking-[0.2em] uppercase"
+                        aria-label="Back to top"
+                    >
+                        <span>Nitin Dave</span>
+                    </button>
+
+                    <div className="hidden md:flex items-center gap-8 font-mono text-[11px] tracking-[0.2em] uppercase">
+                        {LINKS.map((l) => (
+                            <a
+                                key={l.href}
+                                href={l.href}
+                                data-testid={`nav-link-${l.label.toLowerCase()}`}
+                                className="nav-link"
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    scrollTo(l.href);
+                                }}
+                            >
+                                {l.label}
+                            </a>
+                        ))}
+                    </div>
+
+                    <div className="flex items-center gap-4 font-mono text-[11px] tracking-[0.2em] uppercase">
+                        <span data-testid="nav-clock" className="hidden sm:inline text-white/70">
+                            IST {time}
+                        </span>
                         <a
-                            key={l.href}
-                            href={l.href}
-                            data-testid={`nav-link-${l.label.toLowerCase()}`}
-                            className="nav-link"
+                            href="#contact"
+                            data-testid="nav-contact-mobile"
+                            className="md:hidden"
                             onClick={(e) => {
                                 e.preventDefault();
-                                scrollTo(l.href);
+                                scrollTo("#contact");
                             }}
                         >
-                            {l.label}
+                            Contact
                         </a>
-                    ))}
-                </div>
-
-                <div className="flex items-center gap-4 font-mono text-[11px] tracking-[0.2em] uppercase mix-blend-difference text-white">
-                    <span data-testid="nav-clock" className="hidden sm:inline text-white/70">
-                        IST {time}
-                    </span>
-                    <a
-                        href="#contact"
-                        data-testid="nav-contact-mobile"
-                        className="md:hidden"
-                        onClick={(e) => {
-                            e.preventDefault();
-                            scrollTo("#contact");
-                        }}
-                    >
-                        Contact
-                    </a>
-                </div>
-            </nav>
-        </header>
+                    </div>
+                </nav>
+            </header>
+        </>
     );
 }

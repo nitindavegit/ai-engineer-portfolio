@@ -118,6 +118,13 @@ body {
     animation: drift-down 2.2s ease-in-out infinite;
 }
 
+/* ---- hero title shrink on short laptop screens (keeps tagline from clipping) ---- */
+@media (min-width: 768px) and (max-height: 880px) {
+    .hero-title {
+        font-size: 13.5vw !important;
+    }
+}
+
 /* ---- ken burns (gif-like frames) ---- */
 @keyframes kenburns {
     0% {

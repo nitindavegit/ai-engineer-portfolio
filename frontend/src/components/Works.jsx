@@ -13,7 +13,7 @@ const PROJECTS = [
         url: "https://github.com/nitindavegit/ClauseIQ",
         demo: "https://youtu.be/k825KadzE4M",
         video: "/videos/clauseiq.mp4",
-        img: "https://static.prod-images.emergentagent.com/jobs/4c5c591a-b48f-48c9-b0be-80621eba5742/images/f2d6b1ab3f7698322d54cc94513ab4f16258410f1c0b3c4c293f922b25b75694.jpeg",
+        img: "/posters/clauseiq.jpg",
     },
     {
         id: "jobwise",
@@ -24,7 +24,7 @@ const PROJECTS = [
         url: "https://github.com/nitindavegit/JobWise",
         demo: "https://youtu.be/5KHcX-GZemw",
         video: "/videos/jobwise.mp4",
-        img: "https://static.prod-images.emergentagent.com/jobs/4c5c591a-b48f-48c9-b0be-80621eba5742/images/d560b5ca6e397c388c01ae772e375e9f9e11ff6845b77601b3b4af0673aa95f6.jpeg",
+        img: "/posters/jobwise.jpg",
     },
     {
         id: "bytebrief",
@@ -35,7 +35,7 @@ const PROJECTS = [
         url: "https://github.com/nitindavegit/CREWAI-X-Agent",
         demo: "https://youtu.be/jEnixmbFBII",
         video: "/videos/bytebrief.mp4",
-        img: "https://static.prod-images.emergentagent.com/jobs/4c5c591a-b48f-48c9-b0be-80621eba5742/images/9200f97618345ed9e34a04553e03f6e950dc9bbfd5711877c2064071d80129c2.jpeg",
+        img: "/posters/bytebrief.jpg",
     },
     {
         id: "manimate",
@@ -46,7 +46,7 @@ const PROJECTS = [
         url: "https://github.com/nitindavegit/manimate-vision-forge",
         demo: "https://lnkd.in/p/daU_X_tR",
         video: "/videos/manimate.mp4",
-        img: "https://static.prod-images.emergentagent.com/jobs/4c5c591a-b48f-48c9-b0be-80621eba5742/images/52eff74547d2e85237ed0841fb091e4e5af32896ea02b32e4ffe7584227f1a16.jpeg",
+        img: "/posters/manimate.jpg",
     },
 ];
 

@@ -166,7 +166,7 @@ export default function Hero({ ready }) {
     return (
         <section id="top" ref={sectionRef} data-testid="hero" className="relative h-[230vh]">
             <div
-                className="sticky top-0 h-screen flex flex-col justify-between overflow-hidden px-5 md:px-10 pt-24 md:pt-28"
+                className="sticky top-0 h-screen flex flex-col justify-between overflow-hidden px-5 md:px-10 pt-20 md:pt-24"
                 onMouseMove={onTilt}
                 onMouseLeave={() => {
                     rxc.set(0);
@@ -179,7 +179,7 @@ export default function Hero({ ready }) {
                         custom={0}
                         initial="hidden"
                         animate={state}
-                        className="flex items-center justify-between font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase mb-6 md:mb-10"
+                        className="flex items-center justify-between font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase mb-5 md:mb-7"
                     >
                         <span>Folio — Vol. 01</span>
                         <span className="flex items-center gap-2">
@@ -200,7 +200,7 @@ export default function Hero({ ready }) {
                         <motion.h1
                             initial="hidden"
                             animate={state}
-                            className="relative z-10 font-display font-extrabold uppercase leading-[0.82] tracking-tightest text-[18vw] md:text-[17.5vw]"
+                            className="hero-title relative z-10 font-display font-extrabold uppercase leading-[0.82] tracking-tightest text-[18vw] md:text-[17.5vw]"
                         >
                             <span className="block" data-testid="hero-line-ai">
                                 <HeroLetters text="AI" offset={0} />
@@ -224,7 +224,7 @@ export default function Hero({ ready }) {
                     {/* scroll-scrubbed frame sequence — merges into paper, tilts with cursor, grows with scroll */}
                     <motion.div
                         style={{ rotateX: rx, rotateY: ry, scale: frameScale, transformPerspective: 1200 }}
-                        className="pointer-events-none relative z-0 mt-8 w-full h-[44vh] md:mt-0 md:absolute md:right-[2%] md:top-[5%] md:h-[88vh] md:w-[36vw] will-change-transform"
+                        className="pointer-events-none relative z-0 mt-6 w-full h-[42vh] md:mt-0 md:absolute md:right-[2%] md:top-[5%] md:h-[88vh] md:w-[36vw] will-change-transform"
                         data-testid="hero-portrait"
                     >
                         <motion.div
@@ -238,14 +238,15 @@ export default function Hero({ ready }) {
                     </motion.div>
                 </div>
 
-                <div className="relative z-10 mt-8 md:mt-0">
-                    <div className="flex flex-col md:flex-row md:items-end md:justify-start md:gap-20 gap-6 md:gap-10 pb-6 md:pb-8">
+                <div className="relative z-10 mt-6 md:mt-0">
+                    <div className="flex flex-col md:flex-row md:items-end md:justify-start md:gap-16 gap-4 md:gap-8 pb-4 md:pb-6">
                         <motion.p
                             variants={fade}
                             custom={1}
                             initial="hidden"
                             animate={state}
-                            className="font-serifaccent italic text-2xl md:text-3xl leading-snug max-w-md"
+                            data-testid="hero-tagline"
+                            className="font-serifaccent italic text-xl md:text-2xl leading-snug max-w-md"
                         >
                             building machines
                             <br />
@@ -271,7 +272,7 @@ export default function Hero({ ready }) {
                         custom={3}
                         initial="hidden"
                         animate={state}
-                        className="grid grid-cols-2 md:grid-cols-3 gap-3 border-t border-line py-4 md:py-5 font-mono text-[9px] md:text-[11px] tracking-[0.18em] uppercase"
+                        className="grid grid-cols-2 md:grid-cols-3 gap-3 border-t border-line py-3 md:py-4 font-mono text-[9px] md:text-[11px] tracking-[0.18em] uppercase"
                     >
                         <span data-testid="hero-meta-location">Surat → Hyderabad · Bengaluru · GIFT City</span>
                         <a

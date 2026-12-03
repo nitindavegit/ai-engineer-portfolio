@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin, FileText } from "lucide-react";
 import { scrollTo } from "./Nav";
 
 export function MagneticButton({ children, className = "", ...props }) {
@@ -32,12 +32,24 @@ export function MagneticButton({ children, className = "", ...props }) {
     );
 }
 
+const XIcon = ({ className = "w-4 h-4" }) => (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+        <path d="M5 5l14 14M19 5L5 19" />
+    </svg>
+);
+
+const KaggleIcon = ({ className = "w-4 h-4" }) => (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M7 4v16M7 13l8-9M9.5 14.5L17 21" />
+    </svg>
+);
+
 const SOCIALS = [
-    { label: "GitHub", href: "https://github.com/nitindavegit" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/nitindave" },
-    { label: "X", href: "https://x.com/NitinDave77" },
-    { label: "Kaggle", href: "https://www.kaggle.com/nitindave" },
-    { label: "Resume", href: "/resume.pdf" },
+    { label: "GitHub", href: "https://github.com/nitindavegit", Icon: Github },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/nitindave", Icon: Linkedin },
+    { label: "X", href: "https://x.com/NitinDave77", Icon: XIcon },
+    { label: "Kaggle", href: "https://www.kaggle.com/nitindave", Icon: KaggleIcon },
+    { label: "Resume", href: "/resume.pdf", Icon: FileText },
 ];
 
 const letterVar = {
@@ -210,11 +222,14 @@ export default function Footer() {
 
             <ContactForm />
 
-            <div className="mt-16 md:mt-24 flex flex-col md:flex-row md:items-center md:justify-between gap-6 border-t border-line pt-6 font-mono text-[9px] md:text-[11px] tracking-[0.18em] uppercase">
-                <span className="text-dim" data-testid="footer-copyright">
+            <div className="mt-16 md:mt-24 flex flex-col md:flex-row md:items-center md:justify-between gap-6 border-t border-line pt-6">
+                <span
+                    className="text-dim font-mono text-[9px] md:text-[11px] tracking-[0.18em] uppercase"
+                    data-testid="footer-copyright"
+                >
                     © 2026 Nitin Dave — Surat 21.17°N 72.83°E
                 </span>
-                <div className="flex flex-wrap items-center gap-5 md:gap-7">
+                <div className="flex items-center gap-3 md:gap-4">
                     {SOCIALS.map((s) => (
                         <a
                             key={s.label}
@@ -222,17 +237,18 @@ export default function Footer() {
                             data-testid={`footer-social-${s.label.toLowerCase()}`}
                             target="_blank"
                             rel="noreferrer"
-                            className="nav-link flex items-center gap-1"
+                            aria-label={s.label}
+                            title={s.label}
+                            className="w-10 h-10 rounded-full border border-line flex items-center justify-center transition-colors duration-300 hover:bg-ink hover:text-paper hover:border-ink"
                         >
-                            {s.label}
-                            <ArrowUpRight className="w-3 h-3" strokeWidth={1.5} />
+                            <s.Icon className="w-4 h-4" />
                         </a>
                     ))}
                 </div>
                 <button
                     data-testid="back-to-top"
                     onClick={() => scrollTo(0)}
-                    className="nav-link self-start md:self-auto"
+                    className="nav-link self-start md:self-auto font-mono text-[9px] md:text-[11px] tracking-[0.18em] uppercase"
                 >
                     Back to top ↑
                 </button>

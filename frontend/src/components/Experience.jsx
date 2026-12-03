@@ -9,18 +9,21 @@ const ROLES = [
         role: "AI Project Intern",
         org: "Infosys Springboard",
         note: "Built an AI contract-compliance checker in a six-person agile team.",
+        ghost: "2026",
     },
     {
         years: "2023 — 2027",
         role: "B.E. Computer Eng.",
         org: "Ghandhy Govt. Engineering College",
         note: "Surat — CGPA 9.09.",
+        ghost: "'23—27",
     },
     {
         years: "2025",
         role: "NPTEL Certification",
         org: "NPTEL",
         note: "Certified coursework completed.",
+        ghost: "2025",
     },
 ];
 
@@ -50,6 +53,21 @@ function Row({ r, i }) {
             data-testid={`experience-row-${i}`}
             className="group relative pl-7 md:pl-10 border-t border-line py-7 md:py-9 transition-colors duration-300 hover:bg-mute"
         >
+            {/* ghost year blooms behind the active row */}
+            <motion.span
+                aria-hidden="true"
+                initial={false}
+                animate={{
+                    opacity: active ? 1 : 0,
+                    scale: active ? 1 : 0.9,
+                    y: "-50%",
+                }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute right-2 md:right-8 top-1/2 font-display font-extrabold uppercase leading-none text-[20vw] md:text-[9vw] text-ink/[0.07] select-none pointer-events-none"
+            >
+                {r.ghost}
+            </motion.span>
+
             <motion.span
                 aria-hidden="true"
                 animate={{
@@ -58,14 +76,14 @@ function Row({ r, i }) {
                     scale: active ? 1.25 : 1,
                 }}
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute left-[-4.5px] top-9 md:top-11 w-2 h-2 rounded-full border"
+                className="absolute left-[-4.5px] top-9 md:top-11 w-2 h-2 rounded-full border z-10"
             />
             <motion.div
                 initial={{ opacity: 0, x: fromLeft ? -56 : 56, filter: "blur(6px)" }}
                 whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
                 viewport={{ once: true, amount: 0.35 }}
                 transition={{ duration: 0.85, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
-                className="grid grid-cols-12 gap-2 md:gap-6 items-baseline"
+                className="relative z-10 grid grid-cols-12 gap-2 md:gap-6 items-baseline"
             >
                 <span className="col-span-12 md:col-span-3 font-mono text-[10px] md:text-xs tracking-[0.18em] uppercase text-dim">
                     {r.years}
