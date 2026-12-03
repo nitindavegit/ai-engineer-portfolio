@@ -1,0 +1,196 @@
+import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform, useSpring, useReducedMotion } from "framer-motion";
+import BigWord from "./BigWord";
+import Asterisk from "./Asterisk";
+
+const ROLES = [
+    { years: "Feb — Apr 2026", role: "AI Project Intern", org: "Infosys Springboard", note: "Built an AI contract-compliance checker in a six-person agile team.", ghost: "2026" },
+    { years: "2023 — 2027", role: "B.E. Computer Eng.", org: "Ghandhy Govt. Engineering College", note: "Surat — CGPA 9.09.", ghost: "'23—27" },
+    { years: "2025", role: "NPTEL Certification", org: "NPTEL", note: "Certified coursework completed.", ghost: "2025" },
+];
+
+const RECOG = [
+    { title: "Google Agentic AI Program", sub: "Five-day intensive — hands-on agent builds" },
+    { title: "Frontend Internship", sub: "Shipped production UI" },
+    { title: "Techfest Event Lead", sub: "Led a flagship college techfest event" },
+];
+
+/* the single snaking path — drawn once, measured once */
+const PATH_D =
+    "M 80 40 C 200 80 320 40 400 120 S 520 260 400 340 S 200 460 320 560 S 560 680 440 780 S 240 900 360 1000";
+
+export default function ExperienceRadical() {
+    const sectionRef = useRef(null);
+    const pathRef = useRef(null);
+    const reduced = useReducedMotion();
+    const [len, setLen] = useState(0);
+    const [tip, setTip] = useState({ x: 80, y: 40 });
+
+    const { scrollYProgress } = useScroll({
+        target: sectionRef,
+        offset: ["start 0.8", "end 0.6"],
+    });
+
+    /* draw the line */
+    const dash = useTransform(scrollYProgress, [0, 1], [0, 1]);
+    const smoothDash = useSpring(dash, { stiffness: 50, damping: 18 });
+
+    /* pen tip follows the drawn length */
+    useEffect(() => {
+        const path = pathRef.current;
+        if (!path) return;
+        const total = path.getTotalLength();
+        setLen(total);
+        const unsub = smoothDash.on("change", (v) => {
+            const pt = path.getPointAtLength(total * v);
+            setTip({ x: pt.x, y: pt.y });
+        });
+        return unsub;
+    }, [smoothDash]);
+
+    /* when does each role ignite? evenly spaced along the draw */
+    const ignite = (i) => (i + 1) / (ROLES.length + 0.5);
+
+    return (
+        <section
+            id="experience"
+            data-testid="experience"
+            ref={sectionRef}
+            className="relative px-5 md:px-10 py-24 md:py-40 overflow-hidden"
+        >
+            <div className="flex items-center gap-4 font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim mb-6 md:mb-8">
+                <span className="text-volt">05</span>
+                <span className="h-px flex-1 bg-line" />
+                <span>Experience & education</span>
+            </div>
+
+            <BigWord text="Journey" testid="experience-heading" className="text-[20vw] md:text-[11vw] mb-10 md:mb-16" />
+
+            <div className="relative">
+                {/* ------- the one line ------- */}
+                <svg
+                    viewBox="0 0 600 1080"
+                    className="absolute left-0 top-0 h-full w-auto pointer-events-none hidden md:block"
+                    aria-hidden="true"
+                >
+                    <defs>
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="4" result="b" />
+                            <feMerge>
+                                <feMergeNode in="b" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    {/* faint full path */}
+                    <path d={PATH_D} fill="none" stroke="var(--line)" strokeWidth="2" />
+                    {/* drawn path */}
+                    <motion.path
+                        ref={pathRef}
+                        d={PATH_D}
+                        fill="none"
+                        stroke="var(--volt)"
+                        strokeWidth="3"
+                        strokeLinecap="round"
+                        filter="url(#glow)"
+                        style={{ pathLength: smoothDash }}
+                    />
+                    {/* pen tip */}
+                    {len > 0 && !reduced && (
+                        <motion.circle
+                            cx={tip.x}
+                            cy={tip.y}
+                            r="6"
+                            fill="var(--volt)"
+                            filter="url(#glow)"
+                            animate={{ scale: [1, 1.4, 1] }}
+                            transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
+                        />
+                    )}
+                </svg>
+
+                {/* ------- milestones ------- */}
+                <div className="relative md:pl-[38%] space-y-16 md:space-y-24">
+                    {ROLES.map((r, i) => {
+                        const start = ignite(i) - 0.15;
+                        const end = ignite(i);
+                        return (
+                            <Milestone key={r.org} r={r} i={i} progress={smoothDash} start={start} end={end} />
+                        );
+                    })}
+                </div>
+            </div>
+
+            {/* ------- recognition ------- */}
+            <p className="mt-20 md:mt-28 mb-6 font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim">
+                Recognition
+            </p>
+            <div className="grid md:grid-cols-3 gap-px bg-line border border-line">
+                {RECOG.map((r, i) => (
+                    <motion.div
+                        key={r.title}
+                        data-testid={`recog-${i}`}
+                        initial={{ opacity: 0, y: 28, filter: "blur(6px)" }}
+                        whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                        viewport={{ once: true, amount: 0.3 }}
+                        transition={{ duration: 0.7, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                        className="group bg-paper p-7 md:p-8 transition-colors duration-500 hover:bg-ink hover:text-paper"
+                    >
+                        <Asterisk className="w-3.5 h-3.5 text-volt mb-5 spin-slow" />
+                        <p className="font-display font-bold uppercase tracking-tightest text-lg md:text-xl leading-tight">
+                            {r.title}
+                        </p>
+                        <p className="mt-2 font-mono text-[9px] md:text-[10px] tracking-[0.16em] uppercase text-dim group-hover:text-paper/60">
+                            {r.sub}
+                        </p>
+                    </motion.div>
+                ))}
+            </div>
+        </section>
+    );
+}
+
+function Milestone({ r, i, progress, start, end }) {
+    const opacity = useTransform(progress, [start, end], [0, 1]);
+    const y = useTransform(progress, [start, end], [40, 0]);
+    const blur = useTransform(progress, [start, end], ["blur(8px)", "blur(0px)"]);
+    const dotScale = useTransform(progress, [start, end], [0, 1]);
+
+    return (
+        <motion.div
+            data-testid={`experience-row-${i}`}
+            style={{ opacity, y, filter: blur }}
+            className="group relative"
+        >
+            {/* ghost year behind */}
+            <span
+                aria-hidden="true"
+                className="absolute -top-8 right-0 font-display font-extrabold uppercase leading-none text-[20vw] md:text-[8vw] text-ink/[0.06] select-none pointer-events-none"
+            >
+                {r.ghost}
+            </span>
+
+            {/* node on the line */}
+            <motion.span
+                aria-hidden="true"
+                style={{ scale: dotScale }}
+                className="absolute -left-[38%] top-2 hidden md:block w-3 h-3 rounded-full bg-volt shadow-[0_0_16px_rgba(46,46,255,0.7)]"
+            />
+
+            <div className="border-t border-line pt-6 md:pt-8 grid grid-cols-12 gap-2 md:gap-6 items-baseline">
+                <span className="col-span-12 md:col-span-3 font-mono text-[10px] md:text-xs tracking-[0.18em] uppercase text-dim">
+                    {r.years}
+                </span>
+                <h3 className="col-span-12 md:col-span-5 font-display font-bold uppercase tracking-tightest text-2xl md:text-5xl leading-none transition-transform duration-500 group-hover:translate-x-2">
+                    {r.role}
+                </h3>
+                <p className="col-span-9 md:col-span-3 font-body text-sm text-ink/60">
+                    <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-ink block mb-1">
+                        {r.org}
+                    </span>
+                    {r.note}
+                </p>
+            </div>
+        </motion.div>
+    );
+}
