@@ -168,23 +168,26 @@ export default function BentoRadical() {
                     <BigWord text="Stack" testid="bento-heading" className="text-[16vw] md:text-[9vw]" />
                 </div>
 
-                {/* the 3D stage */}
-                <motion.div
-                    ref={trackRef}
-                    style={{ x: smoothDrift, transform }}
-                    className="relative flex gap-5 md:gap-6 pl-5 md:pl-10 will-change-transform"
-                    data-testid="orbit-stage"
-                >
-                    {CARDS.map((c, i) => (
-                        <DeckCard
-                            key={c.n}
-                            c={c}
-                            i={i}
-                            active={i === centerIdx}
-                            progress={scrollYProgress}
-                        />
-                    ))}
-                    <div className="shrink-0 w-[20vw]" />
+                {/* the 3D stage — tilt on outer wrapper, drift on inner track (framer-motion
+                    drops shortcut props like `x` when a raw `transform` string is present) */}
+                <motion.div style={{ transform }} className="will-change-transform">
+                    <motion.div
+                        ref={trackRef}
+                        style={{ x: smoothDrift }}
+                        className="relative flex gap-5 md:gap-6 pl-5 md:pl-10 will-change-transform"
+                        data-testid="orbit-stage"
+                    >
+                        {CARDS.map((c, i) => (
+                            <DeckCard
+                                key={c.n}
+                                c={c}
+                                i={i}
+                                active={i === centerIdx}
+                                progress={scrollYProgress}
+                            />
+                        ))}
+                        <div className="shrink-0 w-[20vw]" />
+                    </motion.div>
                 </motion.div>
 
                 {/* progress hairline */}

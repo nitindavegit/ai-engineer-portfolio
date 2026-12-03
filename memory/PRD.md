@@ -48,6 +48,13 @@ Create a portfolio for the job role "AI Engineering". White minimalistic design,
 - Image generation: first batch persisted fine; a later batch returned URLs that 403. If regenerating frames, verify with curl before wiring them in.
 - Pending from user: their real photo (swap Hero.jsx + TurnCard.jsx PORTRAIT), further UI tweaks.
 
+## Iteration 9 (2026-12-03) — RADICAL STACK + JOURNEY REDESIGN (now live)
+- **Stack → "Orbit Deck"** (`BentoRadical.jsx`, replaces `Bento.jsx` as default): 5 capability cards on a scroll-driven horizontal rail (380vh pin) with mouse-driven 3D tilt (perspective + rotateX/Y on a parent wrapper — tilt on outer, drift on inner to avoid the framer-motion transform-override bug). Each card stagger-reveals on scroll (rotate 8°→0, scale 0.85→1, y 120→0, opacity), carries a giant ghost stat (04 agents / 2.5 gemini / 42ms p95 / 05 courses / 03 apps), and the center-most card gets volt accents + deep shadow while others recede.
+- **Journey → "The Line"** (`ExperienceRadical.jsx`, replaces `Experience.jsx` as default): one continuous hand-drawn SVG path (cubic bezier, 600x1080 viewBox, hidden on mobile) draws itself on scroll via `pathLength` spring; a glowing volt pen-tip dot rides the leading edge (`getPointAtLength`). Each of the 3 milestones ignites (opacity + y + blur reveal) when the line reaches it; ghost years bloom behind. Recognition grid unchanged.
+- **Bug found + fixed by testing agent**: mixing `x` motion value with a `useMotionTemplate` `transform` string on the same element → the string wins and kills the drift. Fix: tilt `transform` on outer wrapper, `x: smoothDrift` on inner track. Verified: card-0 x moves -1121→-1593 across scroll, cards /04 and /05 reach viewport.
+- Backend regression suite created: `/app/backend/tests/test_backend.py` (5 tests, all green).
+- Old `Bento.jsx` / `Experience.jsx` kept on disk as fallback (not imported).
+
 ## Iteration 8 (2026-11-04)
 - v3 is the default frame set (config.js DEFAULT_FRAME_SET); frames stay in COLOR; page background warmed to #faf7f3 (line #e9e3dc, mute #f2ede6) to harmonize with the frames' deep-red backdrop.
 - Hero choreography: headline scales 1→0.6/fades to ghost/slides left while frames scale up to 1.22 during the scrub, then both return at the end of the pin.
@@ -88,6 +95,14 @@ Create a portfolio for the job role "AI Engineering". White minimalistic design,
 - CountUp component: stats (9.09/33/04/05) and 6,000 node count animate.
 - Third color added: electric cobalt `--volt` #2E2EFF (indices, periods, progress bar, terminal ✓, marquee asterisks).
 - IO-trap pattern to remember: whileInView on an element that starts fully hidden by its own clip-path or a parent's overflow → IntersectionObserver ratio stays 0 → never fires. Fix: observe a static parent, animate children via variants.
+
+## Iteration 9 (2026-12-03) — RADICAL STACK + JOURNEY REDESIGN (live)
+- **Stack → "Orbit Deck"** (`BentoRadical.jsx`, now default in App.js; old `Bento.jsx` kept as unused backup): 5 cards on a scroll-driven horizontal rail (380vh pin) with mouse-driven 3D tilt. CRITICAL FIX: tilt transform must live on a PARENT wrapper, drift `x` on the inner track — putting both on one element makes framer-motion drop the `x` (raw transform string wins). Each card stagger-reveals on scroll (rotate 8→0, scale 0.85→1, y 120→0) + giant ghost stat behind text.
+- **Journey → "The Line"** (`ExperienceRadical.jsx`, now default; old `Experience.jsx` kept as unused backup): one continuous SVG path draws itself on scroll (stroke-dashoffset via useSpring), glowing volt pen-tip dot rides the leading edge (getPointAtLength), each milestone ignites (opacity+blur+y) as the line reaches it. SVG hidden on mobile; cards reveal on scroll.
+- Bug found by testing agent: Orbit Deck horizontal drift was dead (cards stuck at x=40/640/1240...). Root cause: `style={{ x: smoothDrift, transform }}` on same element — transform string overrides x shortcut. Fixed by wrapping. Verified: card-0 x moves -1121→-1593, card-4 visible at end.
+- Pending from user: (1) real portrait photo for Hero + TurnCard, (2) color vs B/W verdict on hero frames, (3) confirm cert years (Google Agentic AI 2026, NPTEL 2025 assumed), (4) verdict on radical Stack/Journey just shipped.
+- Testing: backend 5/5 pytest pass; frontend drift fixed + verified; contact form POST works; mobile layout OK. Report: /app/test_reports/iteration_1.json.
+
 
 ## Motion Specs
 - Masked reveals: y 110%→0, cubic-bezier(0.76,0,0.24,1), 1–1.1s, staggered
