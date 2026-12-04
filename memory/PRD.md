@@ -100,7 +100,8 @@ Create a portfolio for the job role "AI Engineering". White minimalistic design,
 - **Stack → "Orbit Deck"** (`BentoRadical.jsx`, now default in App.js; old `Bento.jsx` kept as unused backup): 5 cards on a scroll-driven horizontal rail (380vh pin) with mouse-driven 3D tilt. CRITICAL FIX: tilt transform must live on a PARENT wrapper, drift `x` on the inner track — putting both on one element makes framer-motion drop the `x` (raw transform string wins). Each card stagger-reveals on scroll (rotate 8→0, scale 0.85→1, y 120→0) + giant ghost stat behind text.
 - **Journey → "The Line"** (`ExperienceRadical.jsx`, now default; old `Experience.jsx` kept as unused backup): one continuous SVG path draws itself on scroll (stroke-dashoffset via useSpring), glowing volt pen-tip dot rides the leading edge (getPointAtLength), each milestone ignites (opacity+blur+y) as the line reaches it. SVG hidden on mobile; cards reveal on scroll.
 - Bug found by testing agent: Orbit Deck horizontal drift was dead (cards stuck at x=40/640/1240...). Root cause: `style={{ x: smoothDrift, transform }}` on same element — transform string overrides x shortcut. Fixed by wrapping. Verified: card-0 x moves -1121→-1593, card-4 visible at end.
-- Pending from user: (1) real portrait photo for Hero + TurnCard, (2) color vs B/W verdict on hero frames, (3) confirm cert years (Google Agentic AI 2026, NPTEL 2025 assumed), (4) verdict on radical Stack/Journey just shipped.
+- Pending from user: (1) TurnCard photo choice (user sending), (2) color vs B/W verdict on hero frames, (3) verdict on radical Stack/Journey just shipped.
+- Cert years CONFIRMED by user (2026-12-04): both Google Agentic AI Program and NPTEL = 2025. Google cert shown in Recognition grid with NO year displayed (correct); NPTEL = 2025 in timeline (correct). No code change needed — the assumed "2026" never appeared on the visible site. No achievements to add (user has none).
 - Testing: backend 5/5 pytest pass; frontend drift fixed + verified; contact form POST works; mobile layout OK. Report: /app/test_reports/iteration_1.json.
 
 
@@ -114,7 +115,7 @@ Create a portfolio for the job role "AI Engineering". White minimalistic design,
 - `public/llms.txt`: honest summary — what Nitin builds, stack, 4 key projects, contact email.
 - Verified: JSON-LD parses, no scaffold defaults (emergent.sh/Early Access), no SITE_URL_PENDING/preview-host/example.com leaks, app renders, robots.txt + llms.txt serve as real files (not SPA shell), og:title/twitter:card/ld+json/noscript all in served HTML after frontend restart.
 - No sitemap.xml written — omitted per skill rule (no confirmed production domain). To be added when a custom domain is attached.
-- User confirmed: (1) all photos are his own — TurnCard frame swap pending user's chosen image, (2) cert years: user will confirm, (3) SEO done, (4) dark mode toggle REJECTED — do not build.
+- User confirmed: (1) all photos are his own — TurnCard frame swap pending user's chosen image, (2) cert years CONFIRMED both 2025 (no visible change needed), (3) SEO done, (4) dark mode toggle REJECTED — do not build, (5) no achievements to add.
 
 
 - Custom cursor: dot + spring-lagged ring, mix-blend-difference (white → inverts)
