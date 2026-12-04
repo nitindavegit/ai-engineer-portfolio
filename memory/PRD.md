@@ -116,6 +116,9 @@ Create a portfolio for the job role "AI Engineering". White minimalistic design,
 - Verified: JSON-LD parses, no scaffold defaults (emergent.sh/Early Access), no SITE_URL_PENDING/preview-host/example.com leaks, app renders, robots.txt + llms.txt serve as real files (not SPA shell), og:title/twitter:card/ld+json/noscript all in served HTML after frontend restart.
 - No sitemap.xml written — omitted per skill rule (no confirmed production domain). To be added when a custom domain is attached.
 - User confirmed: (1) all photos are his own — TurnCard frame swap pending user's chosen image, (2) cert years CONFIRMED both 2025 (no visible change needed), (3) SEO done, (4) dark mode toggle REJECTED — do not build, (5) no achievements to add.
+- Iteration 10b (2026-12-04): User chose Option C — TurnCard/Hero photo STAYS AS-IS (no swap). Responsiveness verified across desktop (1920), tablet (768), mobile (375): hero type wraps + portrait repositions cleanly, Stack cards center + drift on all sizes, no horizontal overflow on mobile (scrollWidth == innerWidth), contact form + footer icons stack properly. User asked about self-hosting options.
+
+
 
 
 - Custom cursor: dot + spring-lagged ring, mix-blend-difference (white → inverts)
