@@ -107,6 +107,16 @@ Create a portfolio for the job role "AI Engineering". White minimalistic design,
 ## Motion Specs
 - Masked reveals: y 110%→0, cubic-bezier(0.76,0,0.24,1), 1–1.1s, staggered
 - WhileInView reveals: once, amount 0.2–0.6, ease [0.22,1,0.36,1]
+## Iteration 10 (2026-12-04) — SEO + SHARE CARDS
+- Static head in `public/index.html`: title, description, robots meta, full Open Graph (site_name/title/description/locale — no og:url/og:image since no production domain confirmed), Twitter summary card, JSON-LD Person schema (name, jobTitle, address Surat/IN, email, sameAs GitHub+LinkedIn, knowsAbout 8 skills). No fabricated ratings/reviews/metrics.
+- `<noscript>` real fallback: h1 + hero paragraph + contact — matches rendered page content.
+- `public/robots.txt`: allow all, disallow /api/, explicit named groups for Googlebot/Bingbot/GPTBot/OAI-SearchBot/ChatGPT-User/ClaudeBot/Claude-SearchBot/PerplexityBot/Google-Extended/Applebot/Applebot-Extended/meta-externalagent/facebookexternalhit/Twitterbot/Amazonbot/CCBot — each with Disallow: /api/.
+- `public/llms.txt`: honest summary — what Nitin builds, stack, 4 key projects, contact email.
+- Verified: JSON-LD parses, no scaffold defaults (emergent.sh/Early Access), no SITE_URL_PENDING/preview-host/example.com leaks, app renders, robots.txt + llms.txt serve as real files (not SPA shell), og:title/twitter:card/ld+json/noscript all in served HTML after frontend restart.
+- No sitemap.xml written — omitted per skill rule (no confirmed production domain). To be added when a custom domain is attached.
+- User confirmed: (1) all photos are his own — TurnCard frame swap pending user's chosen image, (2) cert years: user will confirm, (3) SEO done, (4) dark mode toggle REJECTED — do not build.
+
+
 - Custom cursor: dot + spring-lagged ring, mix-blend-difference (white → inverts)
 - Film grain overlay 4.5%, reduced-motion fallbacks on CSS animations
 

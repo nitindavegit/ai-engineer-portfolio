@@ -1,0 +1,18 @@
+# Nitin Dave — AI Engineer
+
+Portfolio of Nitin Dave, an AI Engineer based in Surat, India.
+
+## What he builds
+Multi-agent systems, LLM applications, and clean backend engineering — contract analysis, AI hiring, autonomous pipelines.
+
+## Stack
+Google ADK · CrewAI · Gemini 2.5 · FastAPI · PostgreSQL · TensorFlow · React · Flutter
+
+## Key projects
+- ClauseIQ — multi-agent contract review with risk ratings and redlining
+- JobWise — AI hiring platform (resume parsing, candidate matching, ATS scoring)
+- ByteBrief — four-agent CrewAI pipeline that finds, summarizes and publishes trending news
+- Manimate — prompt-to-Manim educational video generation
+
+## Contact
+nitindave2111@gmail.com
