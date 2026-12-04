@@ -117,6 +117,9 @@ Create a portfolio for the job role "AI Engineering". White minimalistic design,
 - No sitemap.xml written — omitted per skill rule (no confirmed production domain). To be added when a custom domain is attached.
 - User confirmed: (1) all photos are his own — TurnCard frame swap pending user's chosen image, (2) cert years CONFIRMED both 2025 (no visible change needed), (3) SEO done, (4) dark mode toggle REJECTED — do not build, (5) no achievements to add.
 - Iteration 10b (2026-12-04): User chose Option C — TurnCard/Hero photo STAYS AS-IS (no swap). Responsiveness verified across desktop (1920), tablet (768), mobile (375): hero type wraps + portrait repositions cleanly, Stack cards center + drift on all sizes, no horizontal overflow on mobile (scrollWidth == innerWidth), contact form + footer icons stack properly. User asked about self-hosting options.
+- Iteration 11 (2026-12-04, AFTER first deploy): User chose "Cut everything" — removed hero top strip (Folio—Vol.01 / Open to internships), hero italic tagline ("building machines that think"), hero bottom meta row (location/email/scroll), ALL numbered section label strips (01 About, 02 Selected work, 03 Neural playground, 04 Capabilities, 05 Experience, 06 Contact), and footer helper text. Kept: hero subline description, BigWord section headings, footer "LET'S BUILD something" + form. Verified on desktop 1366 + mobile 375: no horizontal overflow, all sections render + animate. NOTE: these changes are in PREVIEW only — user must press Deploy again to push to live site (https://ai-engineer-studio-4.emergent.host).
+
+
 
 
 

@@ -113,16 +113,7 @@ function ContactForm() {
             data-testid="contact-form"
             className="mt-14 md:mt-20 grid md:grid-cols-12 gap-8 md:gap-10 border-t border-line pt-10"
         >
-            <div className="md:col-span-4">
-                <p className="font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim mb-3">
-                    Or write it here —
-                </p>
-                <p className="font-body text-sm text-ink/60 leading-relaxed max-w-xs">
-                    Lands straight in my inbox. No middlemen, no forms-into-the-void.
-                </p>
-            </div>
-
-            <div className="md:col-span-8 grid gap-6">
+            <div className="md:col-span-8 md:col-start-5 grid gap-6">
                 <div className="grid md:grid-cols-2 gap-6">
                     <label className="block font-mono text-[10px] tracking-[0.2em] uppercase text-dim">
                         Name
@@ -191,12 +182,6 @@ export default function Footer() {
             data-testid="footer"
             className="px-5 md:px-10 pt-24 md:pt-40 pb-8 border-t border-line"
         >
-            <div className="flex items-center gap-4 font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim mb-10 md:mb-16">
-                <span className="text-volt">06</span>
-                <span className="h-px flex-1 bg-line" />
-                <span>Contact</span>
-            </div>
-
             <div className="relative">
                 <motion.h2
                     initial="hidden"

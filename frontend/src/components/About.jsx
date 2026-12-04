@@ -68,12 +68,6 @@ export default function About() {
         <section id="about" data-testid="about">
             <div ref={pinRef} className="relative h-[240vh]">
                 <div className="sticky top-0 h-screen flex flex-col justify-center px-5 md:px-10 overflow-hidden">
-                    <div className="flex items-center gap-4 font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim mb-10 md:mb-16">
-                        <span className="text-volt">01</span>
-                        <span className="h-px flex-1 bg-line" />
-                        <span>About</span>
-                    </div>
-
                     <p
                         data-testid="about-manifesto"
                         className="font-display font-bold tracking-tightest text-3xl sm:text-5xl md:text-7xl leading-[1.08] max-w-6xl"

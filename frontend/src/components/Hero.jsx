@@ -174,19 +174,7 @@ export default function Hero({ ready }) {
                 }}
             >
                 <div className="relative z-10">
-                    <motion.div
-                        variants={fade}
-                        custom={0}
-                        initial="hidden"
-                        animate={state}
-                        className="flex items-center justify-between font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase mb-5 md:mb-7"
-                    >
-                        <span>Folio — Vol. 01</span>
-                        <span className="flex items-center gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-ink pulse-dot" />
-                            Open to internships & full-time — '27
-                        </span>
-                    </motion.div>
+                    <div className="mb-5 md:mb-7" />
 
                     <motion.div
                         style={{
@@ -242,19 +230,6 @@ export default function Hero({ ready }) {
                     <div className="flex flex-col md:flex-row md:items-end md:justify-start md:gap-16 gap-4 md:gap-8 pb-4 md:pb-6">
                         <motion.p
                             variants={fade}
-                            custom={1}
-                            initial="hidden"
-                            animate={state}
-                            data-testid="hero-tagline"
-                            className="font-serifaccent italic text-xl md:text-2xl leading-snug max-w-md"
-                        >
-                            building machines
-                            <br />
-                            that think —
-                        </motion.p>
-
-                        <motion.p
-                            variants={fade}
                             custom={2}
                             initial="hidden"
                             animate={state}
@@ -266,27 +241,6 @@ export default function Hero({ ready }) {
                             backend engineering.
                         </motion.p>
                     </div>
-
-                    <motion.div
-                        variants={fade}
-                        custom={3}
-                        initial="hidden"
-                        animate={state}
-                        className="grid grid-cols-2 md:grid-cols-3 gap-3 border-t border-line py-3 md:py-4 font-mono text-[9px] md:text-[11px] tracking-[0.18em] uppercase"
-                    >
-                        <span data-testid="hero-meta-location">Surat → Hyderabad · Bengaluru · GIFT City</span>
-                        <a
-                            href="mailto:nitindave2111@gmail.com"
-                            data-testid="hero-meta-email"
-                            className="nav-link justify-self-start md:justify-self-center"
-                        >
-                            nitindave2111@gmail.com
-                        </a>
-                        <span className="hidden md:flex items-center gap-2 justify-self-end text-dim">
-                            Scroll — the frames move
-                            <span className="drift-down inline-block">↓</span>
-                        </span>
-                    </motion.div>
                 </div>
             </div>
         </section>

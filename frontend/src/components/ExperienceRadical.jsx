@@ -58,12 +58,6 @@ export default function ExperienceRadical() {
             ref={sectionRef}
             className="relative px-5 md:px-10 py-24 md:py-40 overflow-hidden"
         >
-            <div className="flex items-center gap-4 font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim mb-6 md:mb-8">
-                <span className="text-volt">05</span>
-                <span className="h-px flex-1 bg-line" />
-                <span>Experience & education</span>
-            </div>
-
             <BigWord text="Journey" testid="experience-heading" className="text-[20vw] md:text-[11vw] mb-10 md:mb-16" />
 
             <div className="relative">

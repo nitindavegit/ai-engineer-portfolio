@@ -232,9 +232,6 @@ export default function NeuralField() {
 
             <div ref={canvasRef} className="absolute inset-0 z-10" />
 
-            <div className="absolute top-20 left-5 md:top-12 md:left-10 z-20 font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim pointer-events-none">
-                <span className="text-volt">03</span> — Neural playground
-            </div>
             <div className="absolute top-20 right-5 md:top-12 md:right-10 z-20 font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim pointer-events-none text-right hidden sm:block">
                 <span className="text-volt">
                     <CountUp to={6000} locale testid="node-count" />

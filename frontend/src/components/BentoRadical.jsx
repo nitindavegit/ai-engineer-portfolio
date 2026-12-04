@@ -157,13 +157,6 @@ export default function BentoRadical() {
                 onMouseMove={onMove}
                 onMouseLeave={() => { mx.set(0); my.set(0); }}
             >
-                {/* header */}
-                <div className="flex items-center gap-4 px-5 md:px-10 font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim mb-4 md:mb-6">
-                    <span className="text-volt">04</span>
-                    <span className="h-px flex-1 bg-line" />
-                    <span>Capabilities</span>
-                    <span className="hidden md:inline">tilt + scroll →</span>
-                </div>
                 <div className="px-5 md:px-10 mb-6 md:mb-8">
                     <BigWord text="Stack" testid="bento-heading" className="text-[16vw] md:text-[9vw]" />
                 </div>

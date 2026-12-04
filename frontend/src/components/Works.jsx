@@ -127,12 +127,6 @@ export default function Works() {
             data-testid="works"
             className="px-5 md:px-10 py-24 md:py-40"
         >
-            <div className="flex items-center gap-4 font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim mb-6 md:mb-8">
-                <span className="text-volt">02</span>
-                <span className="h-px flex-1 bg-line" />
-                <span>Selected work — 2025/26</span>
-            </div>
-
             <BigWord
                 text="Work"
                 testid="works-heading"
