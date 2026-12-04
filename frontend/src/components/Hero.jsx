@@ -191,17 +191,17 @@ export default function Hero({ ready }) {
                             className="hero-title relative z-10 font-display font-extrabold uppercase leading-[0.82] tracking-tightest text-[18vw] md:text-[17.5vw]"
                         >
                             <span className="block" data-testid="hero-line-ai">
-                                <HeroLetters text="AI" offset={0} />
+                                <HeroLetters text="NITIN" offset={0} />
                                 <span className="inline-block overflow-hidden align-bottom pb-[0.05em] -mb-[0.05em]">
-                                    <motion.span variants={letterVar} custom={2} className="inline-block">
+                                    <motion.span variants={letterVar} custom={5} className="inline-block">
                                         <Asterisk className="w-[9vw] h-[9vw] md:w-[6vw] md:h-[6vw] ml-[1.5vw] -mt-[1vw] spin-slow" />
                                     </motion.span>
                                 </span>
                             </span>
                             <span className="block" data-testid="hero-line-engineer">
-                                <HeroLetters text="ENGINEER" offset={3} />
+                                <HeroLetters text="DAVE" offset={6} />
                                 <span className="inline-block overflow-hidden align-bottom pb-[0.05em] -mb-[0.05em]">
-                                    <motion.span variants={letterVar} custom={11} className="inline-block text-volt">
+                                    <motion.span variants={letterVar} custom={10} className="inline-block text-volt">
                                         .
                                     </motion.span>
                                 </span>
@@ -236,9 +236,9 @@ export default function Hero({ ready }) {
                             className="font-body text-sm md:text-base leading-relaxed max-w-xs text-ink/70"
                             data-testid="hero-subline"
                         >
-                            I build multi-agent systems and LLM applications — contract
-                            analysis, AI hiring, autonomous pipelines — with clean
-                            backend engineering.
+                            AI Engineer — I build multi-agent systems and LLM
+                            applications: contract analysis, AI hiring, autonomous
+                            pipelines, with clean backend engineering.
                         </motion.p>
                     </div>
                 </div>
