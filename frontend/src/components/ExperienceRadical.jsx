@@ -6,7 +6,7 @@ import Asterisk from "./Asterisk";
 const ROLES = [
     { years: "Feb — Apr 2026", role: "AI Project Intern", org: "Infosys Springboard", note: "Built an AI contract-compliance checker in a six-person agile team.", ghost: "2026" },
     { years: "2023 — 2027", role: "B.E. Computer Eng.", org: "Ghandhy Govt. Engineering College", note: "Surat — CGPA 9.09.", ghost: "'23—27" },
-    { years: "2025", role: "NPTEL Certification", org: "NPTEL", note: "Certified coursework completed.", ghost: "2025" },
+    { years: "Jul — Aug 2025", role: "Quantum Computing", org: "NPTEL · IIT", note: "Quantum Algorithms and Qiskit — 78%, Top 5% of 1137.", ghost: "2025" },
 ];
 
 const RECOG = [
@@ -119,28 +119,49 @@ export default function ExperienceRadical() {
             <p className="mt-20 md:mt-28 mb-6 font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim">
                 Recognition
             </p>
-            <div className="grid md:grid-cols-3 gap-px bg-line border border-line">
-                {RECOG.map((r, i) => (
-                    <motion.div
-                        key={r.title}
-                        data-testid={`recog-${i}`}
-                        initial={{ opacity: 0, y: 28, filter: "blur(6px)" }}
-                        whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                        viewport={{ once: true, amount: 0.3 }}
-                        transition={{ duration: 0.7, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                        className="group bg-paper p-7 md:p-8 transition-colors duration-500 hover:bg-ink hover:text-paper"
-                    >
-                        <Asterisk className="w-3.5 h-3.5 text-volt mb-5 spin-slow" />
-                        <p className="font-display font-bold uppercase tracking-tightest text-lg md:text-xl leading-tight">
-                            {r.title}
-                        </p>
-                        <p className="mt-2 font-mono text-[9px] md:text-[10px] tracking-[0.16em] uppercase text-dim group-hover:text-paper/60">
-                            {r.sub}
-                        </p>
-                    </motion.div>
-                ))}
-            </div>
+            <RecogGrid />
         </section>
+    );
+}
+
+/* recognition cards reveal + rise as they scroll through the viewport
+   (scroll-linked, not one-shot) so the band feels alive while scrolling */
+function RecogGrid() {
+    const ref = useRef(null);
+    const { scrollYProgress } = useScroll({
+        target: ref,
+        offset: ["start end", "start 0.35"],
+    });
+    return (
+        <div ref={ref} className="grid md:grid-cols-3 gap-px bg-line border border-line">
+            {RECOG.map((r, i) => (
+                <RecogCard key={r.title} r={r} i={i} progress={scrollYProgress} />
+            ))}
+        </div>
+    );
+}
+
+function RecogCard({ r, i, progress }) {
+    const start = i * 0.18;
+    const end = start + 0.5;
+    const opacity = useTransform(progress, [start, end], [0, 1]);
+    const y = useTransform(progress, [start, end], [56, 0]);
+    const blur = useTransform(progress, [start, end], ["blur(8px)", "blur(0px)"]);
+    const rotateX = useTransform(progress, [start, end], [24, 0]);
+    return (
+        <motion.div
+            data-testid={`recog-${i}`}
+            style={{ opacity, y, filter: blur, rotateX, transformPerspective: 800 }}
+            className="group bg-paper p-7 md:p-8 transition-colors duration-500 hover:bg-ink hover:text-paper will-change-transform"
+        >
+            <Asterisk className="w-3.5 h-3.5 text-volt mb-5 spin-slow" />
+            <p className="font-display font-bold uppercase tracking-tightest text-lg md:text-xl leading-tight">
+                {r.title}
+            </p>
+            <p className="mt-2 font-mono text-[9px] md:text-[10px] tracking-[0.16em] uppercase text-dim group-hover:text-paper/60">
+                {r.sub}
+            </p>
+        </motion.div>
     );
 }
 

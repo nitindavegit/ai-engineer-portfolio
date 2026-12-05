@@ -44,9 +44,11 @@ const CARDS = [
 
 /* ---------- one tilted card ---------- */
 function DeckCard({ c, i, active, progress }) {
-    /* each card reveals as scroll reaches it: rotate + scale + rise */
-    const start = i * 0.12;
-    const cardProgress = useTransform(progress, [start, start + 0.25], [0, 1]);
+    /* first 3 cards reveal fast + fully inside the initial settle window
+       (before the drift starts at 0.22), so they're readable before the
+       rail moves. Later cards reveal as they drift into view. */
+    const start = i * 0.035;
+    const cardProgress = useTransform(progress, [start, start + 0.13], [0, 1]);
     const cardY = useTransform(cardProgress, [0, 1], [120, i % 2 === 0 ? -8 : 8]);
     const cardRotate = useTransform(cardProgress, [0, 1], [8, 0]);
     const cardScale = useTransform(cardProgress, [0, 1], [0.85, 1]);
@@ -103,9 +105,10 @@ export default function BentoRadical() {
     const reduced = useReducedMotion();
     const [dist, setDist] = useState(0);
 
-    /* scroll drives the horizontal drift */
+    /* scroll drives the horizontal drift — but HOLD for the first stretch
+       so the opening cards fully reveal + settle before the rail moves */
     const { scrollYProgress } = useScroll({ target: pinRef, offset: ["start start", "end end"] });
-    const drift = useTransform(scrollYProgress, [0, 1], [0, -dist]);
+    const drift = useTransform(scrollYProgress, [0.22, 1], [0, -dist], { clamp: true });
     const smoothDrift = useSpring(drift, { stiffness: 60, damping: 20 });
 
     /* mouse drives the 3D tilt */
