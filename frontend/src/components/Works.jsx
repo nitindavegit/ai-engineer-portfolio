@@ -48,6 +48,26 @@ const PROJECTS = [
         video: "/videos/manimate.mp4",
         img: "/posters/manimate.jpg",
     },
+    {
+        id: "karmasplit",
+        title: "Karma Split",
+        desc: "Social expense tracker — split bills, earn karma, climb the leaderboard.",
+        tags: ["Flutter", "Firebase", "Riverpod"],
+        year: "2026",
+        url: "https://github.com/nitindavegit/Karma-Split",
+        demo: "https://youtube.com/shorts/WbNIxsJ654g",
+        img: "/posters/karmasplit.png",
+    },
+    {
+        id: "fppshooter",
+        title: "FPP Shooter",
+        desc: "First-person shooter prototype — scoring system, stylized map, 100% Blueprints.",
+        tags: ["Unreal Engine 5", "Blueprints", "Game Dev"],
+        year: "2025",
+        url: "https://github.com/nitindavegit/Shooting-FPP-game",
+        demo: "https://youtu.be/i4vL4dlcDqA",
+        img: "/posters/fppshooter.jpg",
+    },
 ];
 
 function VideoEl({ src, poster }) {

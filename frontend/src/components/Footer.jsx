@@ -214,7 +214,7 @@ export default function Footer() {
                 >
                     © 2026 Nitin Dave — Surat 21.17°N 72.83°E
                 </span>
-                <div className="flex items-center gap-3 md:gap-4">
+                <div className="flex items-center gap-3 md:gap-5">
                     {SOCIALS.map((s) => (
                         <a
                             key={s.label}
@@ -224,9 +224,9 @@ export default function Footer() {
                             rel="noreferrer"
                             aria-label={s.label}
                             title={s.label}
-                            className="w-10 h-10 rounded-full border border-line flex items-center justify-center transition-colors duration-300 hover:bg-ink hover:text-paper hover:border-ink"
+                            className="w-14 h-14 md:w-16 md:h-16 rounded-full border border-line flex items-center justify-center transition-all duration-300 hover:bg-ink hover:text-paper hover:border-ink hover:-translate-y-1 hover:shadow-lg"
                         >
-                            <s.Icon className="w-4 h-4" />
+                            <s.Icon className="w-6 h-6 md:w-7 md:h-7" />
                         </a>
                     ))}
                 </div>
