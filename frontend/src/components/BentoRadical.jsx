@@ -7,31 +7,31 @@ import Asterisk from "./Asterisk";
 const CARDS = [
     {
         n: "01",
+        title: "Deep Learning",
+        desc: "TensorFlow through CNNs, RNN/LSTMs and transformers — the fundamentals behind everything I build.",
+        tags: "TensorFlow · CNN · Transformers",
+        stat: ["05", "dl courses"],
+    },
+    {
+        n: "02",
         title: "Multi-Agent Systems",
         desc: "Root-orchestrator patterns, agents as tools, shared session state — ADK and CrewAI pipelines that actually complete.",
         tags: "Google ADK · CrewAI · Tool Calling",
         stat: ["04", "agents shipped"],
     },
     {
-        n: "02",
+        n: "03",
         title: "LLM Applications",
         desc: "Prompt engineering, structured JSON output and grounded follow-up Q&A over real documents.",
         tags: "Gemini 2.5 · Prompt Engineering",
         stat: ["2.5", "gemini in prod"],
     },
     {
-        n: "03",
+        n: "04",
         title: "Backend Engineering",
         desc: "FastAPI services with JWT auth, SQLAlchemy models and Alembic migrations.",
         tags: "FastAPI · PostgreSQL · JWT",
         stat: ["42ms", "p95 response"],
-    },
-    {
-        n: "04",
-        title: "Deep Learning",
-        desc: "TensorFlow through CNNs, RNN/LSTMs and transformers — full DL Specialization.",
-        tags: "TensorFlow · CNN · Transformers",
-        stat: ["05", "dl courses"],
     },
     {
         n: "05",

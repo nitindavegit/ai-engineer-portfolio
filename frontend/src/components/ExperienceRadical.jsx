@@ -11,6 +11,7 @@ const ROLES = [
 
 const RECOG = [
     { title: "Google Agentic AI Program", sub: "Five-day intensive — hands-on agent builds" },
+    { title: "DSA in C++", sub: "Physics Wallah — Decode C++ with DSA · 2025" },
     { title: "Frontend Internship", sub: "Shipped production UI" },
     { title: "Techfest Event Lead", sub: "Led a flagship college techfest event" },
 ];
@@ -133,7 +134,7 @@ function RecogGrid() {
         offset: ["start end", "start 0.35"],
     });
     return (
-        <div ref={ref} className="grid md:grid-cols-3 gap-px bg-line border border-line">
+        <div ref={ref} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line">
             {RECOG.map((r, i) => (
                 <RecogCard key={r.title} r={r} i={i} progress={scrollYProgress} />
             ))}

@@ -83,7 +83,10 @@ function AnimatedLetters({ text, serif = false, testid }) {
 }
 
 const inputCls =
-    "w-full bg-transparent border-b border-line focus:border-ink outline-none py-3 font-body text-sm placeholder:text-dim transition-colors duration-300";
+    "w-full bg-transparent border-b border-line focus:border-ink outline-none pt-2 pb-3 font-body text-base md:text-lg text-ink placeholder:text-ink/35 placeholder:font-light transition-colors duration-300";
+
+const labelCls =
+    "block font-mono text-xs md:text-sm font-bold tracking-[0.2em] uppercase text-ink";
 
 function ContactForm() {
     const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -115,18 +118,18 @@ function ContactForm() {
         >
             <div className="md:col-span-8 md:col-start-5 grid gap-6">
                 <div className="grid md:grid-cols-2 gap-6">
-                    <label className="block font-mono text-[10px] tracking-[0.2em] uppercase text-dim">
+                    <label className={labelCls}>
                         Name
                         <input
                             required
                             value={form.name}
                             onChange={(e) => setForm({ ...form, name: e.target.value })}
                             data-testid="contact-name-input"
-                            placeholder="Ada Lovelace"
+                            placeholder="Aarav Shah"
                             className={inputCls}
                         />
                     </label>
-                    <label className="block font-mono text-[10px] tracking-[0.2em] uppercase text-dim">
+                    <label className={labelCls}>
                         Email
                         <input
                             required
@@ -139,7 +142,7 @@ function ContactForm() {
                         />
                     </label>
                 </div>
-                <label className="block font-mono text-[10px] tracking-[0.2em] uppercase text-dim">
+                <label className={labelCls}>
                     Message
                     <textarea
                         required
