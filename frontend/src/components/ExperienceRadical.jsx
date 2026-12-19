@@ -12,7 +12,7 @@ const ROLES = [
 const RECOG = [
     { title: "Google Agentic AI Program", sub: "Five-day intensive — hands-on agent builds" },
     { title: "DSA in C++", sub: "Physics Wallah — Decode C++ with DSA · 2025" },
-    { title: "Frontend Internship", sub: "Shipped production UI" },
+    { title: "Frontend Internship", sub: "Virtual — shipped production UI" },
     { title: "Techfest Event Lead", sub: "Led a flagship college techfest event" },
 ];
 
