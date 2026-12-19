@@ -6,37 +6,32 @@ import Asterisk from "./Asterisk";
 /* ---------- data ---------- */
 const CARDS = [
     {
-        n: "01",
         title: "Deep Learning",
         desc: "TensorFlow through CNNs, RNN/LSTMs and transformers. DeepLearning.AI Specialization certified.",
         tags: "TensorFlow · CNN · Transformers",
-        stat: ["CNN→TF", "foundations"],
+        stat: ["5 courses", "DeepLearning.AI"],
     },
     {
-        n: "02",
         title: "Multi-Agent Systems",
-        desc: "Root-orchestrator patterns, agents as tools, shared session state: ADK and CrewAI pipelines that actually complete.",
+        desc: "Root-orchestrator pattern, agents as tools and shared session state, built with Google ADK and CrewAI.",
         tags: "Google ADK · CrewAI · Tool Calling",
         stat: ["ADK", "+ CrewAI"],
     },
     {
-        n: "03",
         title: "LLM Applications",
-        desc: "Prompt engineering, structured JSON output and grounded follow-up Q&A over real documents.",
+        desc: "Prompt engineering, structured JSON output and grounded follow-up Q&A over contract text.",
         tags: "Gemini 2.5 · Prompt Engineering",
         stat: ["RAG", "grounded Q&A"],
     },
     {
-        n: "04",
         title: "Backend Engineering",
         desc: "FastAPI services with JWT auth, SQLAlchemy models and Alembic migrations.",
         tags: "FastAPI · PostgreSQL · JWT",
         stat: ["REST", "+ auth"],
     },
     {
-        n: "05",
         title: "Frontend & Mobile",
-        desc: "React dashboards and Flutter apps that make the AI feel friendly.",
+        desc: "React dashboards and Flutter mobile apps.",
         tags: "React · Flutter · Dart",
         stat: ["React", "+ Flutter"],
     },
@@ -70,10 +65,7 @@ function DeckCard({ c, i, active, progress }) {
                 transformStyle: "preserve-3d",
             }}
         >
-            <div className="flex items-start justify-between gap-4">
-                <span className={`font-mono text-[10px] tracking-[0.2em] ${active ? "text-volt" : "text-dim"}`}>
-                    /{c.n}
-                </span>
+            <div className="flex items-start justify-end gap-4">
                 <Asterisk className={`w-4 h-4 ${active ? "text-volt spin-slow" : "text-line"}`} />
             </div>
 
@@ -175,7 +167,7 @@ export default function BentoRadical() {
                     >
                         {CARDS.map((c, i) => (
                             <DeckCard
-                                key={c.n}
+                                key={c.title}
                                 c={c}
                                 i={i}
                                 active={i === centerIdx}
