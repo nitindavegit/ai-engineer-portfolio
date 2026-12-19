@@ -50,13 +50,15 @@ export default function TurnCard() {
                     className="absolute z-0 left-5 md:left-[10%] bottom-[10%] md:bottom-auto md:top-[36%] max-w-[52vw] md:max-w-md"
                 >
                     <h2 className="font-display font-extrabold uppercase tracking-tightest leading-[0.88] text-4xl md:text-7xl mb-4 md:mb-6">
-                        Builder
+                        Applied
                         <br />
-                        first.
+                        Curiosity
                     </h2>
                     <p className="font-body text-sm md:text-base leading-relaxed text-ink/70 max-w-xs">
-                        Deep-learning courses at night, production FastAPI by day.
-                        This page is the summary; the 33 repos are the story.
+                        Completed the DeepLearning.AI Deep Learning Specialization:
+                        five courses covering neural networks, CNNs and sequence
+                        models. Alongside it, I build multi-agent systems with
+                        Google ADK and CrewAI.
                     </p>
                 </motion.div>
             </div>

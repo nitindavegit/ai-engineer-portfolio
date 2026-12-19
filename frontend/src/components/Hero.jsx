@@ -238,7 +238,7 @@ export default function Hero({ ready }) {
                         >
                             AI Engineer. I build multi-agent systems and LLM
                             applications: contract analysis, AI hiring, autonomous
-                            pipelines, with clean backend engineering.
+                            pipelines, with FastAPI backends.
                         </motion.p>
                     </div>
                 </div>

@@ -3,20 +3,23 @@ import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import CountUp from "./CountUp";
 
 const TEXT = [
+    { t: "What" },
+    { t: "if" },
+    { t: "a" },
+    { t: "neural" },
+    { t: "network" },
+    { t: "stopped" },
+    { t: "answering", accent: true },
+    { t: "and" },
+    { t: "started" },
+    { t: "acting?", accent: true },
     { t: "I" },
     { t: "build" },
-    { t: "systems" },
-    { t: "that" },
-    { t: "learn", accent: true },
-    { t: "," },
-    { t: "agents" },
-    { t: "that" },
-    { t: "act," },
+    { t: "agents," },
+    { t: "self-running" },
     { t: "pipelines" },
-    { t: "that" },
-    { t: "publish," },
     { t: "and" },
-    { t: "models" },
+    { t: "systems" },
     { t: "that" },
     { t: "read" },
     { t: "the" },
@@ -62,7 +65,6 @@ export default function About() {
     const manifestoProgress = useTransform(scrollYProgress, [0, 0.8], [0, 1]);
     const bodyOpacity = useTransform(scrollYProgress, [0.8, 0.92], [0, 1]);
     const bodyY = useTransform(scrollYProgress, [0.8, 0.92], [24, 0]);
-    const hintOpacity = useTransform(scrollYProgress, [0, 0.08, 0.5, 0.7], [0, 1, 1, 0]);
 
     return (
         <section id="about" data-testid="about">
@@ -89,19 +91,9 @@ export default function About() {
                         style={{ opacity: bodyOpacity, y: bodyY }}
                         className="mt-10 md:mt-14 max-w-xl font-body text-sm md:text-base leading-relaxed text-ink/70"
                     >
-                        Surat-based, graduating 2027, but shipping like a professional.
-                        Multi-agent orchestration on Google ADK and CrewAI, FastAPI
-                        backends with JWT auth, and the discipline to test on real
-                        contracts.
+                        ClauseIQ on Google ADK, ByteBrief on CrewAI, JobWise on
+                        FastAPI. Surat, graduating 2027.
                     </motion.p>
-
-                    <motion.span
-                        style={{ opacity: hintOpacity }}
-                        className="absolute bottom-8 left-5 md:left-10 font-mono text-[9px] md:text-[11px] tracking-[0.2em] uppercase text-dim"
-                    >
-                        Hold. The sentence is forming
-                        <span className="drift-down inline-block ml-2">↓</span>
-                    </motion.span>
                 </div>
             </div>
 

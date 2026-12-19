@@ -1,6 +1,12 @@
 import Asterisk from "./Asterisk";
 
 const ITEMS = [
+    "Deep Learning",
+    "PyTorch",
+    "CNN",
+    "RNN",
+    "LSTM",
+    "Neural Networks",
     "Multi-Agent Systems",
     "Google ADK",
     "LLM Applications",
