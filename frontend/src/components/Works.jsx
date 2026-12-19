@@ -48,6 +48,9 @@ const PROJECTS = [
         video: "/videos/manimate.mp4",
         img: "/posters/manimate.jpg",
     },
+];
+
+const SIDE_PROJECTS = [
     {
         id: "karmasplit",
         title: "Karma Split",
@@ -66,6 +69,7 @@ const PROJECTS = [
         year: "2025",
         url: "https://github.com/nitindavegit/Shooting-FPP-game",
         demo: "https://youtu.be/i4vL4dlcDqA",
+        video: "/videos/fppshooter.mp4",
         img: "/posters/fppshooter.jpg",
     },
 ];
@@ -201,6 +205,70 @@ export default function Works() {
                         </a>
                     </div>
                 ))}
+            </div>
+
+            {/* ---- side projects — lighter, secondary ---- */}
+            <div className="mt-20 md:mt-32">
+                <p
+                    data-testid="side-projects-label"
+                    className="font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim mb-8 md:mb-12"
+                >
+                    Side projects — beyond the AI work
+                </p>
+                <div className="grid md:grid-cols-2 gap-8 md:gap-10">
+                    {SIDE_PROJECTS.map((p) => (
+                        <a
+                            key={p.id}
+                            href={p.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            data-testid={`side-project-${p.id}`}
+                            data-cursor="view"
+                            className="group block"
+                        >
+                            <div className="relative overflow-hidden border border-line aspect-[16/9]">
+                                {p.video ? (
+                                    <VideoEl src={p.video} poster={p.img} />
+                                ) : (
+                                    <img
+                                        src={p.img}
+                                        alt={p.title}
+                                        loading="lazy"
+                                        className="w-full h-full object-cover kenburns"
+                                        draggable={false}
+                                    />
+                                )}
+                            </div>
+                            <div className="mt-4 flex items-baseline justify-between gap-4">
+                                <h3 className="font-display font-bold uppercase tracking-tightest text-xl md:text-2xl leading-none transition-transform duration-500 group-hover:translate-x-2">
+                                    {p.title}
+                                </h3>
+                                <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-dim shrink-0">
+                                    {p.year}
+                                </span>
+                            </div>
+                            <p className="mt-2 font-body text-sm text-ink/60 max-w-md">
+                                {p.desc}
+                            </p>
+                            <p className="mt-2 font-mono text-[9px] md:text-[10px] tracking-[0.16em] uppercase text-dim">
+                                {p.tags.join(" · ")}
+                            </p>
+                            {p.demo && (
+                                <span
+                                    data-testid={`side-demo-${p.id}`}
+                                    className="inline-flex items-center gap-1 mt-3 font-mono text-[10px] tracking-[0.18em] uppercase text-volt"
+                                    onClick={(e) => {
+                                        e.preventDefault();
+                                        e.stopPropagation();
+                                        window.open(p.demo, "_blank");
+                                    }}
+                                >
+                                    Watch demo ↗
+                                </span>
+                            )}
+                        </a>
+                    ))}
+                </div>
             </div>
         </section>
     );
