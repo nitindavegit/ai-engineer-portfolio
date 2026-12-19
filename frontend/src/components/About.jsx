@@ -8,7 +8,7 @@ const TEXT = [
     { t: "systems" },
     { t: "that" },
     { t: "learn", accent: true },
-    { t: "—" },
+    { t: "," },
     { t: "agents" },
     { t: "that" },
     { t: "act," },
@@ -25,10 +25,10 @@ const TEXT = [
 ];
 
 const STATS = [
-    { v: 9.09, dec: 2, label: "CGPA — Computer Engineering" },
+    { v: 9.09, dec: 2, label: "CGPA · Computer Engineering" },
     { v: 33, label: "Public repos on GitHub" },
     { v: 4, pad: 2, label: "Agents per ByteBrief pipeline" },
-    { v: 3, pad: 2, label: "Certifications & programs" },
+    { v: 4, pad: 2, label: "Certifications & programs" },
 ];
 
 function Word({ progress, range, children, accent }) {
@@ -89,7 +89,7 @@ export default function About() {
                         style={{ opacity: bodyOpacity, y: bodyY }}
                         className="mt-10 md:mt-14 max-w-xl font-body text-sm md:text-base leading-relaxed text-ink/70"
                     >
-                        Surat-based, graduating 2027 — but shipping like a professional.
+                        Surat-based, graduating 2027, but shipping like a professional.
                         Multi-agent orchestration on Google ADK and CrewAI, FastAPI
                         backends with JWT auth, and the discipline to test on real
                         contracts.
@@ -99,7 +99,7 @@ export default function About() {
                         style={{ opacity: hintOpacity }}
                         className="absolute bottom-8 left-5 md:left-10 font-mono text-[9px] md:text-[11px] tracking-[0.2em] uppercase text-dim"
                     >
-                        Hold — the sentence is forming
+                        Hold. The sentence is forming
                         <span className="drift-down inline-block ml-2">↓</span>
                     </motion.span>
                 </div>

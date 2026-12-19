@@ -41,7 +41,7 @@ export default function TurnCard() {
                         draggable={false}
                     />
                     <span className="absolute bottom-3 left-3 font-mono text-[9px] tracking-[0.2em] uppercase text-white/80 mix-blend-difference">
-                        Nitin Dave — fig. 02
+                        Nitin Dave
                     </span>
                 </motion.div>
 
@@ -49,9 +49,6 @@ export default function TurnCard() {
                     style={{ opacity: txtOpacity, x: txtX }}
                     className="absolute z-0 left-5 md:left-[10%] bottom-[10%] md:bottom-auto md:top-[36%] max-w-[52vw] md:max-w-md"
                 >
-                    <p className="font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim mb-4 md:mb-6">
-                        Interlude — the person behind the agents
-                    </p>
                     <h2 className="font-display font-extrabold uppercase tracking-tightest leading-[0.88] text-4xl md:text-7xl mb-4 md:mb-6">
                         Builder
                         <br />
@@ -59,7 +56,7 @@ export default function TurnCard() {
                     </h2>
                     <p className="font-body text-sm md:text-base leading-relaxed text-ink/70 max-w-xs">
                         Deep-learning courses at night, production FastAPI by day.
-                        This page is the summary — the 33 repos are the story.
+                        This page is the summary; the 33 repos are the story.
                     </p>
                 </motion.div>
             </div>

@@ -30,7 +30,7 @@ class ErrorBoundary extends Component {
         if (this.state.hasError)
             return (
                 <div className="min-h-screen flex items-center justify-center font-mono text-xs tracking-[0.2em] uppercase">
-                    Something broke — refresh.
+                    Something broke. Refresh.
                 </div>
             );
         return this.props.children;

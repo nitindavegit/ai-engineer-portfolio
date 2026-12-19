@@ -150,7 +150,7 @@ function ContactForm() {
                         value={form.message}
                         onChange={(e) => setForm({ ...form, message: e.target.value })}
                         data-testid="contact-message-input"
-                        placeholder="We're building with LLMs and —"
+                        placeholder="We're building with LLMs and…"
                         className={`${inputCls} resize-none`}
                     />
                 </label>
@@ -160,8 +160,8 @@ function ContactForm() {
                         className={`font-mono text-[10px] tracking-[0.18em] uppercase ${status === "sent" ? "text-volt" : "text-dim"}`}
                     >
                         {status === "sending" && "Sending…"}
-                        {status === "sent" && "✓ Received — I'll reply soon"}
-                        {status === "error" && "Something failed — email me directly"}
+                        {status === "sent" && "✓ Received. I'll reply soon"}
+                        {status === "error" && "Something failed. Email me directly"}
                     </span>
                     <MagneticButton
                         type="submit"
@@ -204,7 +204,7 @@ export default function Footer() {
                 data-testid="footer-note"
                 className="mt-8 md:mt-12 max-w-md font-body text-sm md:text-base leading-relaxed text-ink/60"
             >
-                Graduating 2027 — open to internships and full-time AI engineering
+                Graduating 2027 · open to internships and full-time AI engineering
                 roles across Hyderabad, Bengaluru, GIFT City and other major hubs.
             </p>
 
@@ -215,7 +215,7 @@ export default function Footer() {
                     className="text-dim font-mono text-[9px] md:text-[11px] tracking-[0.18em] uppercase"
                     data-testid="footer-copyright"
                 >
-                    © 2026 Nitin Dave — Surat 21.17°N 72.83°E
+                    © 2026 Nitin Dave · Surat 21.17°N 72.83°E
                 </span>
                 <div className="flex items-center gap-3 md:gap-5">
                     {SOCIALS.map((s) => (

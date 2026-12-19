@@ -4,15 +4,16 @@ import BigWord from "./BigWord";
 import Asterisk from "./Asterisk";
 
 const ROLES = [
-    { years: "Feb — Apr 2026", role: "AI Project Intern", org: "Infosys Springboard", note: "Built an AI contract-compliance checker in a six-person agile team.", ghost: "2026" },
-    { years: "2023 — 2027", role: "B.E. Computer Eng.", org: "Ghandhy Govt. Engineering College", note: "Surat — CGPA 9.09.", ghost: "'23—27" },
-    { years: "Jul — Aug 2025", role: "Quantum Computing", org: "NPTEL · IIT", note: "Quantum Algorithms and Qiskit — 78%, Top 5% of 1137.", ghost: "2025" },
+    { years: "Feb–Apr 2026", role: "AI Project Intern", org: "Infosys Springboard", note: "Built an AI contract-compliance checker in a six-person agile team.", ghost: "2026" },
+    { years: "2023–2027", role: "B.E. Computer Eng.", org: "Ghandhy Govt. Engineering College", note: "Surat, CGPA 9.09.", ghost: "'23–27" },
+    { years: "Jul–Aug 2025", role: "Quantum Computing", org: "NPTEL · IIT", note: "Quantum Algorithms and Qiskit: 78%, Top 5% of 1137.", ghost: "2025" },
 ];
 
 const RECOG = [
-    { title: "Google Agentic AI Program", sub: "Five-day intensive — hands-on agent builds" },
-    { title: "DSA in C++", sub: "Physics Wallah — Decode C++ with DSA · 2025" },
-    { title: "Frontend Internship", sub: "Virtual — shipped production UI" },
+    { title: "Deep Learning Specialization", sub: "DeepLearning.AI · Andrew Ng · 5 courses" },
+    { title: "Google Agentic AI Program", sub: "Five-day intensive, hands-on agent builds" },
+    { title: "DSA in C++", sub: "Physics Wallah · Decode C++ with DSA · 2025" },
+    { title: "Frontend Internship", sub: "Virtual, shipped production UI" },
     { title: "Techfest Event Lead", sub: "Led a flagship college techfest event" },
 ];
 
@@ -134,7 +135,7 @@ function RecogGrid() {
         offset: ["start end", "start 0.35"],
     });
     return (
-        <div ref={ref} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line">
+        <div ref={ref} className="grid sm:grid-cols-2 lg:grid-cols-5 gap-px bg-line border border-line">
             {RECOG.map((r, i) => (
                 <RecogCard key={r.title} r={r} i={i} progress={scrollYProgress} />
             ))}

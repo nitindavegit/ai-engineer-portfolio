@@ -241,9 +241,6 @@ export default function NeuralField() {
             <div className="absolute bottom-20 left-5 md:bottom-12 md:left-10 z-20 font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-ink pointer-events-none">
                 Drag to rotate · cursor disturbs the field
             </div>
-            <div className="absolute bottom-8 right-5 md:bottom-12 md:right-10 z-20 font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim pointer-events-none text-right hidden sm:block">
-                fig. 01 — a mind, simplified
-            </div>
         </section>
     );
 }

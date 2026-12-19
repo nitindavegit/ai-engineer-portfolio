@@ -7,7 +7,7 @@ const PROJECTS = [
     {
         id: "clauseiq",
         title: "ClauseIQ",
-        desc: "Multi-agent contract review — risk ratings, redlines, exec reports.",
+        desc: "Multi-agent contract review: risk ratings, redlines, exec reports.",
         tags: ["Google ADK", "Gemini 2.5", "Multi-Agent"],
         year: "2026",
         url: "https://github.com/nitindavegit/ClauseIQ",
@@ -18,7 +18,7 @@ const PROJECTS = [
     {
         id: "jobwise",
         title: "JobWise",
-        desc: "AI hiring — resume parsing, candidate matching, ATS dashboards.",
+        desc: "AI hiring: resume parsing, candidate matching, ATS dashboards.",
         tags: ["FastAPI", "React", "PostgreSQL"],
         year: "2026",
         url: "https://github.com/nitindavegit/JobWise",
@@ -54,7 +54,7 @@ const SIDE_PROJECTS = [
     {
         id: "karmasplit",
         title: "Karma Split",
-        desc: "Social expense tracker — split bills, earn karma, climb the leaderboard.",
+        desc: "Social expense tracker: split bills, earn karma, climb the leaderboard.",
         tags: ["Flutter", "Firebase", "Riverpod"],
         year: "2026",
         url: "https://github.com/nitindavegit/Karma-Split",
@@ -64,7 +64,7 @@ const SIDE_PROJECTS = [
     {
         id: "fppshooter",
         title: "FPP Shooter",
-        desc: "First-person shooter prototype — scoring system, stylized map, 100% Blueprints.",
+        desc: "First-person shooter prototype: scoring system, stylized map, 100% Blueprints.",
         tags: ["Unreal Engine 5", "Blueprints", "Game Dev"],
         year: "2025",
         url: "https://github.com/nitindavegit/Shooting-FPP-game",
@@ -162,7 +162,7 @@ export default function Works() {
                     <div key={p.id} className="border-t border-line pt-6 md:pt-8 pb-12 md:pb-20">
                         <div className="flex items-baseline justify-between font-mono text-[10px] md:text-xs tracking-[0.2em] uppercase text-dim mb-6 md:mb-10">
                             <span>
-                                <span className="text-volt">0{i + 1}</span> — {p.tags.join(" · ")}
+                                <span className="text-volt">0{i + 1}</span> · {p.tags.join(" · ")}
                             </span>
                             <span>{p.year}</span>
                         </div>
@@ -207,13 +207,13 @@ export default function Works() {
                 ))}
             </div>
 
-            {/* ---- side projects — lighter, secondary ---- */}
+            {/* ---- side projects · lighter, secondary ---- */}
             <div className="mt-20 md:mt-32">
                 <p
                     data-testid="side-projects-label"
                     className="font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim mb-8 md:mb-12"
                 >
-                    Side projects — beyond the AI work
+                    Side projects · beyond the AI work
                 </p>
                 <div className="grid md:grid-cols-2 gap-8 md:gap-10">
                     {SIDE_PROJECTS.map((p) => (

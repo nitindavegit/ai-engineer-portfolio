@@ -39,9 +39,6 @@ export default function BlurWords() {
 
             {/* crisp upper layer */}
             <div className="relative z-10 text-center px-5">
-                <p className="font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim mb-6 md:mb-8">
-                    Interlude — philosophy
-                </p>
                 <motion.p
                     data-testid="blur-words-foreground"
                     initial={{ opacity: 0, y: 30 }}

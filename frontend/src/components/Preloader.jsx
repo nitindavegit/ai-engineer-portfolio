@@ -7,7 +7,7 @@ const L2 = "DAVE";
 
 const BOOT = [
     "> init portfolio.kernel",
-    "> mounting agents — adk · crewai",
+    "> mounting agents: adk · crewai",
     "> loading weights",
     "> decoding identity",
     "> ready ✓",
@@ -76,7 +76,7 @@ export default function Preloader({ onDone }) {
             className="fixed inset-0 z-[100] bg-paper text-ink flex flex-col justify-between px-5 md:px-10 py-6 md:py-8 overflow-hidden"
         >
             <div className="flex justify-between font-mono text-[10px] md:text-xs tracking-[0.2em] uppercase">
-                <span>Folio — ©2026</span>
+                <span>Folio · ©2026</span>
                 <span className="text-dim">AI Engineer</span>
             </div>
 

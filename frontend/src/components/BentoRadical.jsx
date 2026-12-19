@@ -8,14 +8,14 @@ const CARDS = [
     {
         n: "01",
         title: "Deep Learning",
-        desc: "TensorFlow through CNNs, RNN/LSTMs and transformers — the fundamentals behind everything I build.",
+        desc: "TensorFlow through CNNs, RNN/LSTMs and transformers. DeepLearning.AI Specialization certified.",
         tags: "TensorFlow · CNN · Transformers",
         stat: ["CNN→TF", "foundations"],
     },
     {
         n: "02",
         title: "Multi-Agent Systems",
-        desc: "Root-orchestrator patterns, agents as tools, shared session state — ADK and CrewAI pipelines that actually complete.",
+        desc: "Root-orchestrator patterns, agents as tools, shared session state: ADK and CrewAI pipelines that actually complete.",
         tags: "Google ADK · CrewAI · Tool Calling",
         stat: ["ADK", "+ CrewAI"],
     },
