@@ -125,7 +125,7 @@ function ContactForm() {
                             value={form.name}
                             onChange={(e) => setForm({ ...form, name: e.target.value })}
                             data-testid="contact-name-input"
-                            placeholder="Aarav Shah"
+                            placeholder="Jay Verma"
                             className={inputCls}
                         />
                     </label>

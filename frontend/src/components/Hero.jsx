@@ -212,7 +212,7 @@ export default function Hero({ ready }) {
                     {/* scroll-scrubbed frame sequence — merges into paper, tilts with cursor, grows with scroll */}
                     <motion.div
                         style={{ rotateX: rx, rotateY: ry, scale: frameScale, transformPerspective: 1200 }}
-                        className="pointer-events-none relative z-0 mt-6 w-full h-[42vh] md:mt-0 md:absolute md:right-[2%] md:top-[5%] md:h-[88vh] md:w-[36vw] will-change-transform"
+                        className="pointer-events-none relative z-0 mt-6 w-full aspect-[3/4] max-h-[52vh] md:max-h-none md:aspect-auto md:mt-0 md:absolute md:right-[2%] md:top-[5%] md:h-[88vh] md:w-[36vw] will-change-transform"
                         data-testid="hero-portrait"
                     >
                         <motion.div

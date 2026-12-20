@@ -66,7 +66,7 @@ export default function ExperienceRadical() {
                 {/* ------- the one line ------- */}
                 <svg
                     viewBox="0 0 600 1080"
-                    className="absolute left-0 top-0 h-full w-auto pointer-events-none hidden md:block"
+                    className="absolute left-0 top-0 h-full w-auto pointer-events-none block"
                     aria-hidden="true"
                 >
                     <defs>
@@ -106,7 +106,7 @@ export default function ExperienceRadical() {
                 </svg>
 
                 {/* ------- milestones ------- */}
-                <div className="relative md:pl-[38%] space-y-16 md:space-y-24">
+                <div className="relative pl-[30%] md:pl-[38%] space-y-16 md:space-y-24">
                     {ROLES.map((r, i) => {
                         const start = ignite(i) - 0.15;
                         const end = ignite(i);
@@ -118,10 +118,14 @@ export default function ExperienceRadical() {
             </div>
 
             {/* ------- recognition ------- */}
-            <p className="mt-20 md:mt-28 mb-6 font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim">
-                Recognition
-            </p>
-            <RecogGrid />
+            <div className="mt-20 md:mt-32">
+                <BigWord
+                    text="Recognition"
+                    testid="recognition-heading"
+                    className="text-[13vw] md:text-[7vw] mb-8 md:mb-12"
+                />
+                <RecogGrid />
+            </div>
         </section>
     );
 }
@@ -132,7 +136,7 @@ function RecogGrid() {
     const ref = useRef(null);
     const { scrollYProgress } = useScroll({
         target: ref,
-        offset: ["start end", "start 0.35"],
+        offset: ["start end", "start 0.55"],
     });
     return (
         <div ref={ref} className="grid sm:grid-cols-2 lg:grid-cols-5 gap-px bg-line border border-line">
@@ -144,16 +148,20 @@ function RecogGrid() {
 }
 
 function RecogCard({ r, i, progress }) {
-    const start = i * 0.18;
-    const end = start + 0.5;
+    // keep every card's full reveal inside progress [0,1] so it always
+    // completes even on a fast scroll
+    const start = i * 0.1;
+    const end = start + 0.45;
     const opacity = useTransform(progress, [start, end], [0, 1]);
-    const y = useTransform(progress, [start, end], [56, 0]);
-    const blur = useTransform(progress, [start, end], ["blur(8px)", "blur(0px)"]);
-    const rotateX = useTransform(progress, [start, end], [24, 0]);
+    const y = useTransform(progress, [start, end], [64, 0]);
+    const blur = useTransform(progress, [start, end], ["blur(10px)", "blur(0px)"]);
+    const rotateX = useTransform(progress, [start, end], [28, 0]);
+    const scale = useTransform(progress, [start, end], [0.9, 1]);
+    const rotate = useTransform(progress, [start, end], [i % 2 === 0 ? -2 : 2, 0]);
     return (
         <motion.div
             data-testid={`recog-${i}`}
-            style={{ opacity, y, filter: blur, rotateX, transformPerspective: 800 }}
+            style={{ opacity, y, filter: blur, rotateX, scale, rotate, transformPerspective: 800 }}
             className="group bg-paper p-7 md:p-8 transition-colors duration-500 hover:bg-ink hover:text-paper will-change-transform"
         >
             <Asterisk className="w-3.5 h-3.5 text-volt mb-5 spin-slow" />
