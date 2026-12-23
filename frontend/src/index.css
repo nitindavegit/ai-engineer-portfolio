@@ -80,6 +80,19 @@ body {
 .marquee-track:hover {
     animation-play-state: paused;
 }
+@keyframes viz-dash {
+    to {
+        stroke-dashoffset: -28;
+    }
+}
+.viz-flow {
+    stroke-dasharray: 5 9;
+    animation: viz-dash 1.4s linear infinite;
+}
+.viz-orbit {
+    transform-origin: 160px 120px;
+    animation: spin-slow 40s linear infinite;
+}
 
 @keyframes spin-slow {
     to {
