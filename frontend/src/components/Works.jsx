@@ -59,6 +59,7 @@ const SIDE_PROJECTS = [
         year: "2026",
         url: "https://github.com/nitindavegit/Karma-Split",
         demo: "https://youtube.com/shorts/WbNIxsJ654g",
+        video:"/videos/karmasplit.mp4",
         img: "/posters/karmasplit.png",
     },
     {
