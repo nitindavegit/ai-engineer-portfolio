@@ -59,7 +59,8 @@ const SIDE_PROJECTS = [
         year: "2026",
         url: "https://github.com/nitindavegit/Karma-Split",
         demo: "https://youtube.com/shorts/WbNIxsJ654g",
-        video:"/videos/karmasplit.mp4",
+        video: "/videos/karmasplit.mp4",
+        portrait: true,
         img: "/posters/karmasplit.png",
     },
     {
@@ -75,7 +76,7 @@ const SIDE_PROJECTS = [
     },
 ];
 
-function VideoEl({ src, poster }) {
+function VideoEl({ src, poster, portrait = false }) {
     const ref = useRef(null);
     const inView = useInView(ref, { amount: 0.25 });
     useEffect(() => {
@@ -93,7 +94,7 @@ function VideoEl({ src, poster }) {
             loop
             playsInline
             preload="metadata"
-            className="w-full h-full object-cover"
+            className={`w-full h-full ${portrait ? "object-contain" : "object-cover"}`}
         />
     );
 }
@@ -227,9 +228,15 @@ export default function Works() {
                             data-cursor="view"
                             className="group block"
                         >
-                            <div className="relative overflow-hidden border border-line aspect-[16/9]">
+                            <div
+                                className={`relative overflow-hidden border border-line ${
+                                    p.portrait
+                                        ? "mx-auto aspect-[9/16] max-w-xs bg-black"
+                                        : "aspect-[16/9]"
+                                }`}
+                            >
                                 {p.video ? (
-                                    <VideoEl src={p.video} poster={p.img} />
+                                    <VideoEl src={p.video} poster={p.img} portrait={p.portrait} />
                                 ) : (
                                     <img
                                         src={p.img}
