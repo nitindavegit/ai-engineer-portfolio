@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform, useSpring, useReducedMotion, useInView } from "framer-motion";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import BigWord from "./BigWord";
 import Asterisk from "./Asterisk";
 import { useIsDesktop } from "../hooks/useIsDesktop";
@@ -26,47 +26,53 @@ const PATH_D =
 const PATH_D_MOBILE =
     "M 22 40 C 60 100 70 160 40 240 S 14 400 50 500 S 72 640 36 740 S 18 900 46 1000";
 
+const ROUTE_CHECKPOINTS = [0.2, 0.5, 0.8];
+
 export default function ExperienceRadical() {
-    const sectionRef = useRef(null);
+    const routeRef = useRef(null);
     const pathRef = useRef(null);
+    const tipRef = useRef(null);
     const reduced = useReducedMotion();
     const isDesktop = useIsDesktop();
     const routeD = isDesktop ? PATH_D : PATH_D_MOBILE;
     const [len, setLen] = useState(0);
-    const [tip, setTip] = useState({ x: 80, y: 40 });
+    const [checkpoints, setCheckpoints] = useState([]);
 
     const { scrollYProgress } = useScroll({
-        target: sectionRef,
-        offset: ["start 0.8", "end 0.6"],
+        target: routeRef,
+        offset: ["start 0.85", "end 0.15"],
     });
 
-    /* draw the line */
-    const dash = useTransform(scrollYProgress, [0, 1], [0, 1]);
-    const smoothDash = useSpring(dash, { stiffness: 50, damping: 18 });
-
-    /* pen tip follows the drawn length */
     useEffect(() => {
         const path = pathRef.current;
         if (!path) return;
         const total = path.getTotalLength();
         setLen(total);
-        const unsub = smoothDash.on("change", (v) => {
+        setCheckpoints(
+            ROUTE_CHECKPOINTS.map((progress) => {
+                const point = path.getPointAtLength(total * progress);
+                return { x: point.x, y: point.y, progress };
+            })
+        );
+        const updateTip = (v) => {
             const pt = path.getPointAtLength(total * v);
-            setTip({ x: pt.x, y: pt.y });
-        });
+            tipRef.current?.setAttribute("cx", String(pt.x));
+            tipRef.current?.setAttribute("cy", String(pt.y));
+        };
+        updateTip(scrollYProgress.get());
+        const unsub = scrollYProgress.on("change", updateTip);
         return unsub;
-    }, [smoothDash, isDesktop]);
+    }, [scrollYProgress, isDesktop]);
 
     return (
         <section
             id="experience"
             data-testid="experience"
-            ref={sectionRef}
             className="relative px-5 md:px-10 py-24 md:py-40 overflow-clip"
         >
             <BigWord text="Journey" testid="experience-heading" className="text-[20vw] md:text-[11vw] mb-10 md:mb-16" />
 
-            <div className="relative">
+            <div ref={routeRef} className="relative">
                 {/* ------- the one line ------- */}
                 <svg
                     viewBox={isDesktop ? "0 0 600 1080" : "0 0 90 1080"}
@@ -93,17 +99,21 @@ export default function ExperienceRadical() {
                         strokeWidth="3"
                         strokeLinecap="round"
                         filter="url(#glow)"
-                        style={{ pathLength: smoothDash }}
+                        style={{ pathLength: scrollYProgress }}
                     />
+                    {checkpoints.map((point) => (
+                        <RoutePoint key={point.progress} point={point} progress={scrollYProgress} />
+                    ))}
                     {/* pen tip */}
                     {len > 0 && !reduced && (
                         <motion.circle
-                            cx={tip.x}
-                            cy={tip.y}
+                            ref={tipRef}
+                            cx="80"
+                            cy="40"
                             r="6"
                             fill="var(--volt)"
                             filter="url(#glow)"
-                            animate={{ scale: [1, 1.4, 1] }}
+                            animate={{ r: [6, 8, 6] }}
                             transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
                         />
                     )}
@@ -112,7 +122,14 @@ export default function ExperienceRadical() {
                 {/* ------- milestones ------- */}
                 <div className="relative pl-[30%] md:pl-[38%] space-y-16 md:space-y-24">
                     {ROLES.map((r, i) => (
-                        <Milestone key={r.org} r={r} i={i} />
+                        <Milestone
+                            key={r.org}
+                            r={r}
+                            i={i}
+                            progress={scrollYProgress}
+                            checkpoint={ROUTE_CHECKPOINTS[i]}
+                            reduced={reduced}
+                        />
                     ))}
                 </div>
             </div>
@@ -127,6 +144,31 @@ export default function ExperienceRadical() {
                 <RecogStack />
             </div>
         </section>
+    );
+}
+
+function RoutePoint({ point, progress }) {
+    const reveal = useTransform(
+        progress,
+        [Math.max(point.progress - 0.025, 0), point.progress],
+        [0, 1]
+    );
+    const scale = useTransform(
+        progress,
+        [Math.max(point.progress - 0.025, 0), point.progress],
+        [0.4, 1]
+    );
+
+    return (
+        <motion.circle
+            cx={point.x}
+            cy={point.y}
+            r="10"
+            fill="var(--paper)"
+            stroke="var(--volt)"
+            strokeWidth="3"
+            style={{ opacity: reveal, scale, transformBox: "fill-box", transformOrigin: "center" }}
+        />
     );
 }
 
@@ -150,7 +192,7 @@ function useSeen(ref, always = false) {
         if (seen || always) return undefined;
         const check = () => {
             const el = ref.current;
-            if (el && el.getBoundingClientRect().top < window.innerHeight * 0.92) setSeen(true);
+            if (el && el.getBoundingClientRect().top < window.innerHeight * 1.15) setSeen(true);
         };
         check();
         window.addEventListener("scroll", check, { passive: true });
@@ -436,19 +478,27 @@ function RecogStack() {
     );
 }
 
-function Milestone({ r, i }) {
-    // time-based, plays once when the row is in view and then stays revealed,
-    // so a row can never be left half-blurred as you scroll past
-    const ref = useRef(null);
-    const seen = useInView(ref, { once: true, amount: 0.25 });
+function Milestone({ r, i, progress, checkpoint, reduced }) {
+    const reveal = useTransform(
+        progress,
+        [checkpoint, Math.min(checkpoint + 0.08, 1)],
+        [0, 1]
+    );
+    const rise = useTransform(
+        progress,
+        [checkpoint, Math.min(checkpoint + 0.08, 1)],
+        [24, 0]
+    );
+    const nodeScale = useTransform(
+        progress,
+        [Math.max(checkpoint - 0.025, 0), checkpoint],
+        [0, 1]
+    );
 
     return (
         <motion.div
-            ref={ref}
             data-testid={`experience-row-${i}`}
-            initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
-            animate={seen ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            style={{ opacity: reduced ? 1 : reveal, y: reduced ? 0 : rise }}
             className="group relative"
         >
             {/* ghost year behind */}
@@ -462,9 +512,10 @@ function Milestone({ r, i }) {
             {/* node on the line */}
             <motion.span
                 aria-hidden="true"
-                initial={{ scale: 0 }}
-                animate={seen ? { scale: 1 } : {}}
-                transition={{ duration: 0.5, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                style={{
+                    opacity: reduced ? 1 : nodeScale,
+                    scale: reduced ? 1 : nodeScale,
+                }}
                 className="absolute -left-[38%] top-2 hidden md:block w-3 h-3 rounded-full bg-volt shadow-[0_0_16px_rgba(46,46,255,0.7)]"
             />
 
