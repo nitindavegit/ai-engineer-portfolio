@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { getFrameSet, frameUrl } from "../config";
+import { useIsDesktop } from "../hooks/useIsDesktop";
 
 const CARD_IMG = frameUrl(getFrameSet(), 99);
 
@@ -11,11 +12,19 @@ export default function TurnCard() {
         offset: ["start start", "end end"],
     });
 
+    const isDesktop = useIsDesktop();
     const rotateY = useTransform(scrollYProgress, [0, 0.55], [0, 360]);
     const scale = useTransform(scrollYProgress, [0, 0.27, 0.55], [1, 1.07, 1]);
-    const x = useTransform(scrollYProgress, [0.58, 0.78], ["0vw", "0vw"]);
-    const txtOpacity = useTransform(scrollYProgress, [0.55, 0.72], [0, 1]);
-    const txtX = useTransform(scrollYProgress, [0.55, 0.72], [48, 0]);
+    // desktop: photo slides right, then the text arrives beside it
+    const xDesktop = useTransform(scrollYProgress, [0.58, 0.78], ["0vw", "20vw"]);
+    const opacityDesktop = useTransform(scrollYProgress, [0.7, 0.85], [0, 1]);
+    const txtXDesktop = useTransform(scrollYProgress, [0.7, 0.85], [48, 0]);
+    // mobile: photo stays put, text arrives below it
+    const opacityMobile = useTransform(scrollYProgress, [0.55, 0.72], [0, 1]);
+    const txtXMobile = useTransform(scrollYProgress, [0.55, 0.72], [48, 0]);
+    const x = isDesktop ? xDesktop : 0;
+    const txtOpacity = isDesktop ? opacityDesktop : opacityMobile;
+    const txtX = isDesktop ? txtXDesktop : txtXMobile;
 
     return (
         <section
@@ -23,7 +32,7 @@ export default function TurnCard() {
             data-testid="turn-card"
             className="relative h-[260vh]"
         >
-            <div className="sticky top-0 h-screen overflow-hidden flex flex-col md:flex-row items-center justify-center gap-8 md:gap-0 px-5 md:px-0">
+            <div className="sticky top-0 h-svh overflow-hidden flex flex-col md:flex-row items-center justify-center gap-8 md:gap-0 px-5 md:px-0">
                 <motion.div
                     style={{
                         rotateY,

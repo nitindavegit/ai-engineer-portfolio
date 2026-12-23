@@ -49,6 +49,7 @@ function Typewriter() {
     useEffect(() => {
         const id = setInterval(() => setI((v) => (v + 1) % PHRASES.length), 1700);
         return () => clearInterval(id);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
     return (
         <div

@@ -67,7 +67,7 @@ export default function NeuralField() {
         fitCamera();
 
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 768 ? 1.5 : 2));
         renderer.setSize(wrap.clientWidth, wrap.clientHeight);
         renderer.domElement.style.touchAction = "pan-y";
         wrap.appendChild(renderer.domElement);
@@ -161,11 +161,13 @@ export default function NeuralField() {
         window.addEventListener("pointerup", onUp);
         el.addEventListener("pointerleave", onLeave);
 
-        let raf;
+        let raf = 0;
+        let running = false;
         const clock = new THREE.Clock();
         const hit = new THREE.Vector3();
         const local = new THREE.Vector3();
         const animate = () => {
+            if (!running) return;
             raf = requestAnimationFrame(animate);
             const t = clock.getElapsedTime();
             mat.uniforms.uTime.value = t;
@@ -188,7 +190,22 @@ export default function NeuralField() {
             wire.rotation.x += 0.0009;
             renderer.render(scene, camera);
         };
-        animate();
+        // render only while the section is near the viewport; stop the loop otherwise
+        const start = () => {
+            if (running) return;
+            running = true;
+            raf = requestAnimationFrame(animate);
+        };
+        const stop = () => {
+            running = false;
+            cancelAnimationFrame(raf);
+        };
+        const io = new IntersectionObserver(
+            ([entry]) => (entry.isIntersecting ? start() : stop()),
+            { rootMargin: "200px 0px" }
+        );
+        io.observe(wrap);
+        start();
 
         const ro = new ResizeObserver(() => {
             const w = wrap.clientWidth;
@@ -201,7 +218,9 @@ export default function NeuralField() {
         ro.observe(wrap);
 
         return () => {
+            running = false;
             cancelAnimationFrame(raf);
+            io.disconnect();
             ro.disconnect();
             el.removeEventListener("pointermove", onMove);
             el.removeEventListener("pointerdown", onDown);

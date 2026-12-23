@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform, useSpring, useReducedMotion } from "framer-motion";
+import { motion, useScroll, useTransform, useSpring, useReducedMotion, useInView } from "framer-motion";
 import BigWord from "./BigWord";
 import Asterisk from "./Asterisk";
+import { useIsDesktop } from "../hooks/useIsDesktop";
 
 const ROLES = [
     { years: "Feb–Apr 2026", role: "AI Project Intern", org: "Infosys Springboard · Virtual", note: "Built an AI contract-compliance checker in a six-person agile team.", ghost: "2026" },
@@ -21,10 +22,16 @@ const RECOG = [
 const PATH_D =
     "M 80 40 C 200 80 320 40 400 120 S 520 260 400 340 S 200 460 320 560 S 560 680 440 780 S 240 900 360 1000";
 
+/* phones: the same route, drawn in a narrow gutter so it never crosses the text */
+const PATH_D_MOBILE =
+    "M 22 40 C 60 100 70 160 40 240 S 14 400 50 500 S 72 640 36 740 S 18 900 46 1000";
+
 export default function ExperienceRadical() {
     const sectionRef = useRef(null);
     const pathRef = useRef(null);
     const reduced = useReducedMotion();
+    const isDesktop = useIsDesktop();
+    const routeD = isDesktop ? PATH_D : PATH_D_MOBILE;
     const [len, setLen] = useState(0);
     const [tip, setTip] = useState({ x: 80, y: 40 });
 
@@ -48,10 +55,7 @@ export default function ExperienceRadical() {
             setTip({ x: pt.x, y: pt.y });
         });
         return unsub;
-    }, [smoothDash]);
-
-    /* when does each role ignite? evenly spaced along the draw */
-    const ignite = (i) => (i + 1) / (ROLES.length + 0.5);
+    }, [smoothDash, isDesktop]);
 
     return (
         <section
@@ -65,7 +69,7 @@ export default function ExperienceRadical() {
             <div className="relative">
                 {/* ------- the one line ------- */}
                 <svg
-                    viewBox="0 0 600 1080"
+                    viewBox={isDesktop ? "0 0 600 1080" : "0 0 90 1080"}
                     className="absolute left-0 top-0 h-full w-auto pointer-events-none block"
                     aria-hidden="true"
                 >
@@ -79,11 +83,11 @@ export default function ExperienceRadical() {
                         </filter>
                     </defs>
                     {/* faint full path */}
-                    <path d={PATH_D} fill="none" stroke="var(--line)" strokeWidth="2" />
+                    <path d={routeD} fill="none" stroke="var(--line)" strokeWidth="2" />
                     {/* drawn path */}
                     <motion.path
                         ref={pathRef}
-                        d={PATH_D}
+                        d={routeD}
                         fill="none"
                         stroke="var(--volt)"
                         strokeWidth="3"
@@ -107,13 +111,9 @@ export default function ExperienceRadical() {
 
                 {/* ------- milestones ------- */}
                 <div className="relative pl-[30%] md:pl-[38%] space-y-16 md:space-y-24">
-                    {ROLES.map((r, i) => {
-                        const start = ignite(i) - 0.15;
-                        const end = ignite(i);
-                        return (
-                            <Milestone key={r.org} r={r} i={i} progress={smoothDash} start={start} end={end} />
-                        );
-                    })}
+                    {ROLES.map((r, i) => (
+                        <Milestone key={r.org} r={r} i={i} />
+                    ))}
                 </div>
             </div>
 
@@ -175,16 +175,19 @@ function RecogCard({ r, i, progress }) {
     );
 }
 
-function Milestone({ r, i, progress, start, end }) {
-    const opacity = useTransform(progress, [start, end], [0, 1]);
-    const y = useTransform(progress, [start, end], [40, 0]);
-    const blur = useTransform(progress, [start, end], ["blur(8px)", "blur(0px)"]);
-    const dotScale = useTransform(progress, [start, end], [0, 1]);
+function Milestone({ r, i }) {
+    // time-based, plays once when the row is in view and then stays revealed,
+    // so a row can never be left half-blurred as you scroll past
+    const ref = useRef(null);
+    const seen = useInView(ref, { once: true, amount: 0.25 });
 
     return (
         <motion.div
+            ref={ref}
             data-testid={`experience-row-${i}`}
-            style={{ opacity, y, filter: blur }}
+            initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
+            animate={seen ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="group relative"
         >
             {/* ghost year behind */}
@@ -198,7 +201,9 @@ function Milestone({ r, i, progress, start, end }) {
             {/* node on the line */}
             <motion.span
                 aria-hidden="true"
-                style={{ scale: dotScale }}
+                initial={{ scale: 0 }}
+                animate={seen ? { scale: 1 } : {}}
+                transition={{ duration: 0.5, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
                 className="absolute -left-[38%] top-2 hidden md:block w-3 h-3 rounded-full bg-volt shadow-[0_0_16px_rgba(46,46,255,0.7)]"
             />
 

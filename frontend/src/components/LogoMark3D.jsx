@@ -12,7 +12,8 @@ export default function LogoMark3D({ size = 34 }) {
         camera.position.set(0, 0, 4.4);
 
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        const lowPower = window.matchMedia("(pointer: coarse)").matches;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, lowPower ? 1.5 : 2));
         renderer.setSize(size, size);
         wrap.appendChild(renderer.domElement);
 
@@ -39,8 +40,11 @@ export default function LogoMark3D({ size = 34 }) {
 
         let raf;
         const clock = new THREE.Clock();
-        const animate = () => {
+        let last = 0;
+        const animate = (now = performance.now()) => {
             raf = requestAnimationFrame(animate);
+            if (lowPower && now - last < 33) return; // ~30fps on phones
+            last = now;
             const t = clock.getElapsedTime();
             group.rotation.z = t * 0.5;
             group.rotation.y = Math.sin(t * 0.6) * 0.4;

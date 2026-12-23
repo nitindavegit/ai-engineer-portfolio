@@ -148,7 +148,7 @@ export default function BentoRadical() {
             className="relative h-[380vh]"
         >
             <div
-                className="sticky top-0 h-screen flex flex-col justify-center overflow-hidden"
+                className="sticky top-0 h-svh flex flex-col justify-center overflow-hidden"
                 onMouseMove={onMove}
                 onMouseLeave={() => { mx.set(0); my.set(0); }}
             >

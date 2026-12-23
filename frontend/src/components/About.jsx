@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
+import { useIsDesktop } from "../hooks/useIsDesktop";
 import CountUp from "./CountUp";
 
 const TEXT = [
@@ -34,9 +35,9 @@ const STATS = [
     { v: 4, pad: 2, label: "Certifications & programs" },
 ];
 
-function Word({ progress, range, children, accent }) {
+function Word({ progress, range, children, accent, blurMax = 12 }) {
     const opacity = useTransform(progress, range, [0.06, 1]);
-    const blur = useTransform(progress, range, ["blur(12px)", "blur(0px)"]);
+    const blur = useTransform(progress, range, [`blur(${blurMax}px)`, "blur(0px)"]);
     const y = useTransform(progress, range, [12, 0]);
     return (
         <motion.span
@@ -53,6 +54,7 @@ function Word({ progress, range, children, accent }) {
 }
 
 export default function About() {
+    const isDesktop = useIsDesktop();
     const pinRef = useRef(null);
     const statsRef = useRef(null);
     const statsInView = useInView(statsRef, { once: true, amount: 0.3 });
@@ -69,7 +71,7 @@ export default function About() {
     return (
         <section id="about" data-testid="about">
             <div ref={pinRef} className="relative h-[240vh]">
-                <div className="sticky top-0 h-screen flex flex-col justify-center px-5 md:px-10 overflow-hidden">
+                <div className="sticky top-0 h-svh flex flex-col justify-center px-5 md:px-10 overflow-hidden">
                     <p
                         data-testid="about-manifesto"
                         className="font-display font-bold tracking-tightest text-3xl sm:text-5xl md:text-7xl leading-[1.08] max-w-6xl"
@@ -80,6 +82,7 @@ export default function About() {
                                 progress={manifestoProgress}
                                 range={[i / TEXT.length, (i + 1) / TEXT.length]}
                                 accent={w.accent}
+                                blurMax={isDesktop ? 12 : 6}
                             >
                                 {w.t}
                             </Word>

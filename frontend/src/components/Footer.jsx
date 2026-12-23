@@ -88,21 +88,40 @@ const inputCls =
 const labelCls =
     "block font-mono text-xs md:text-sm font-bold tracking-[0.2em] uppercase text-ink";
 
+// Static contact form: the browser posts straight to Web3Forms, which emails the message.
+// The access key is public by design (it only maps to the receiving address).
+const ACCESS_KEY = process.env.REACT_APP_WEB3FORMS_KEY;
+const CONTACT_EMAIL = "nitindave2111@gmail.com";
+
 function ContactForm() {
     const [form, setForm] = useState({ name: "", email: "", message: "" });
     const [status, setStatus] = useState("idle");
+    const [trap, setTrap] = useState(false); // hidden spam trap, real visitors never touch it
 
     const submit = async (e) => {
         e.preventDefault();
         if (status === "sending") return;
+        if (!ACCESS_KEY) {            // not configured: fall back to the visible email address
+            setStatus("error");
+            return;
+        }
         setStatus("sending");
         try {
-            const res = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/contact`, {
+            const res = await fetch("https://api.web3forms.com/submit", {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(form),
+                headers: { "Content-Type": "application/json", Accept: "application/json" },
+                body: JSON.stringify({
+                    access_key: ACCESS_KEY,
+                    subject: `Portfolio message from ${form.name}`,
+                    from_name: "nitindave.space",
+                    name: form.name,
+                    email: form.email,
+                    message: form.message,
+                    botcheck: trap,
+                }),
             });
-            if (!res.ok) throw new Error("failed");
+            const data = await res.json();
+            if (!res.ok || !data.success) throw new Error("failed");
             setStatus("sent");
             setForm({ name: "", email: "", message: "" });
         } catch {
@@ -154,6 +173,16 @@ function ContactForm() {
                         className={`${inputCls} resize-none`}
                     />
                 </label>
+                <input
+                    type="checkbox"
+                    name="botcheck"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    checked={trap}
+                    onChange={(e) => setTrap(e.target.checked)}
+                    style={{ display: "none" }}
+                />
                 <div className="flex items-center justify-between gap-6">
                     <span
                         data-testid="contact-status"
@@ -161,7 +190,14 @@ function ContactForm() {
                     >
                         {status === "sending" && "Sending…"}
                         {status === "sent" && "✓ Received. I'll reply soon"}
-                        {status === "error" && "Something failed. Email me directly"}
+                        {status === "error" && (
+                            <>
+                                Something failed. Email{" "}
+                                <a href={`mailto:${CONTACT_EMAIL}`} className="normal-case tracking-normal underline">
+                                    {CONTACT_EMAIL}
+                                </a>
+                            </>
+                        )}
                     </span>
                     <MagneticButton
                         type="submit"
