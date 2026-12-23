@@ -35,7 +35,6 @@ export default function ExperienceRadical() {
     const reduced = useReducedMotion();
     const isDesktop = useIsDesktop();
     const routeD = isDesktop ? PATH_D : PATH_D_MOBILE;
-    const [len, setLen] = useState(0);
     const [checkpoints, setCheckpoints] = useState([]);
 
     const { scrollYProgress } = useScroll({
@@ -47,7 +46,6 @@ export default function ExperienceRadical() {
         const path = pathRef.current;
         if (!path) return;
         const total = path.getTotalLength();
-        setLen(total);
         setCheckpoints(
             ROUTE_CHECKPOINTS.map((progress) => {
                 const point = path.getPointAtLength(total * progress);
@@ -56,8 +54,7 @@ export default function ExperienceRadical() {
         );
         const updateTip = (v) => {
             const pt = path.getPointAtLength(total * v);
-            tipRef.current?.setAttribute("cx", String(pt.x));
-            tipRef.current?.setAttribute("cy", String(pt.y));
+            tipRef.current?.setAttribute("transform", `translate(${pt.x} ${pt.y})`);
         };
         updateTip(scrollYProgress.get());
         const unsub = scrollYProgress.on("change", updateTip);
@@ -104,19 +101,34 @@ export default function ExperienceRadical() {
                     {checkpoints.map((point) => (
                         <RoutePoint key={point.progress} point={point} progress={scrollYProgress} />
                     ))}
-                    {/* pen tip */}
-                    {len > 0 && !reduced && (
-                        <motion.circle
-                            ref={tipRef}
-                            cx="80"
-                            cy="40"
-                            r="6"
-                            fill="var(--volt)"
-                            filter="url(#glow)"
-                            animate={{ r: [6, 8, 6] }}
-                            transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
+                    <g
+                        ref={tipRef}
+                        transform={`translate(${isDesktop ? 80 : 22} 40)`}
+                        aria-hidden="true"
+                    >
+                        {!reduced && (
+                            <motion.circle
+                                cx="0"
+                                cy="0"
+                                r="7"
+                                fill="none"
+                                stroke="var(--volt)"
+                                strokeWidth="1.5"
+                                animate={{ r: [7, 18], opacity: [0.5, 0] }}
+                                transition={{ duration: 1.4, repeat: Infinity, ease: "easeOut" }}
+                            />
+                        )}
+                        <circle
+                            cx="0"
+                            cy="0"
+                            r="7"
+                            fill="var(--paper)"
+                            stroke="var(--volt)"
+                            strokeWidth="2"
                         />
-                    )}
+                        <circle cx="0" cy="0" r="3.5" fill="var(--volt)" />
+                        <circle cx="-1.2" cy="-1.2" r="1.1" fill="white" opacity="0.9" />
+                    </g>
                 </svg>
 
                 {/* ------- milestones ------- */}
