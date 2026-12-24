@@ -42,15 +42,8 @@ body {
 
 /* ---- portrait frames merged into the paper (color, edge-faded) ---- */
 .portrait-merge {
-    -webkit-mask-image: radial-gradient(75% 75% at 50% 38%, #000 55%, transparent 100%);
-    mask-image: radial-gradient(75% 75% at 50% 38%, #000 55%, transparent 100%);
-}
-
-@media (min-width: 768px) {
-    .portrait-merge {
-        -webkit-mask-image: radial-gradient(62% 62% at 50% 42%, #000 42%, transparent 96%);
-        mask-image: radial-gradient(62% 62% at 50% 42%, #000 42%, transparent 96%);
-    }
+    -webkit-mask-image: radial-gradient(62% 62% at 50% 42%, #000 42%, transparent 96%);
+    mask-image: radial-gradient(62% 62% at 50% 42%, #000 42%, transparent 96%);
 }
 
 /* ---- film grain ---- */
