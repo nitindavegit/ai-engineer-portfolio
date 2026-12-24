@@ -57,22 +57,6 @@ body {
     background-size: 130px 130px;
 }
 
-/* ---- editorial marquee ---- */
-@keyframes marquee {
-    from {
-        transform: translateX(0);
-    }
-    to {
-        transform: translateX(-50%);
-    }
-}
-.marquee-track {
-    animation: marquee 55s linear infinite;
-    will-change: transform;
-}
-.marquee-track:hover {
-    animation-play-state: paused;
-}
 @keyframes viz-dash {
     to {
         stroke-dashoffset: -28;
@@ -221,7 +205,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .marquee-track,
     .spin-slow,
     .pulse-dot,
     .drift-down,
