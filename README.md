@@ -1,4 +1,4 @@
-# Nitin Dave | AI Engineer Portfolio
+# Nitin Dave Portfolio
 
 Live: https://nitindave.space
 
