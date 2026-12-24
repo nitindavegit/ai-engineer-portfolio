@@ -196,9 +196,9 @@ export default function Hero({ ready }) {
                                     variants={fade}
                                     custom={1}
                                     aria-hidden="true"
-                                    className="relative inline-block align-middle -top-[1.2vw] ml-[3.6vw] w-[20vw] h-[12vw] md:-top-[1.2vw] md:ml-[4.6vw] md:w-[5vw] md:h-[4vw]"
+                                    className="relative inline-block align-middle -top-[1.2vw] ml-[clamp(0.5rem,2vw,1.5rem)] w-[clamp(3.5rem,16vw,4.5rem)] h-[clamp(2.5rem,10vw,3.5rem)] md:-top-[1.2vw] md:w-[clamp(3.5rem,4vw,4.5rem)] md:h-[clamp(2.5rem,2.8vw,3.5rem)]"
                                 >
-                                    <BlackHole className="absolute inset-0 m-auto block w-[29vw] h-[18.125vw] md:w-[15vw] md:h-[9.375vw]" />
+                                    <BlackHole className="absolute inset-0 m-auto block w-[clamp(5rem,24vw,7.5rem)] h-[clamp(3.125rem,15vw,4.6875rem)] md:w-[clamp(7.5rem,13vw,12rem)] md:h-[clamp(4.6875rem,8.125vw,7.5rem)]" />
                                 </motion.span>
                             </span>
                             <span className="block" data-testid="hero-line-engineer">
