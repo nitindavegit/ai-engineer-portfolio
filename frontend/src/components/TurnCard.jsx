@@ -66,8 +66,7 @@ export default function TurnCard() {
                     <p className="font-body text-sm md:text-base leading-relaxed text-ink/70 max-w-xs mx-auto md:mx-0">
                         Completed the DeepLearning.AI Deep Learning Specialization:
                         five courses covering neural networks, CNNs and sequence
-                        models. Alongside it, I build multi-agent systems with
-                        Google ADK and CrewAI.
+                        models.
                     </p>
                 </motion.div>
             </div>

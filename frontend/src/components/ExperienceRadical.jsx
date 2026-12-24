@@ -13,8 +13,8 @@ const ROLES = [
 const RECOG = [
     { title: "Deep Learning Specialization", sub: "DeepLearning.AI · Andrew Ng · 5 courses" },
     { title: "Google Agentic AI Program", sub: "Five-day intensive, hands-on agent builds" },
-    { title: "DSA in C++", sub: "Physics Wallah · Decode C++ with DSA · 2025" },
-    { title: "AICTE Virtual Internship", sub: "Front-end web development (learning internship)" },
+    { title: "DSA in C++", sub: "Physics Wallah · 2025" },
+    { title: "AICTE Virtual Internship", sub: "Front-end web development" },
     { title: "Tech Trouver Lead", sub: "Led the Tech Trouver event at Anveshan 2k25" },
 ];
 

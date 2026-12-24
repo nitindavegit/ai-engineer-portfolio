@@ -241,7 +241,7 @@ export default function Footer() {
                 className="mt-8 md:mt-12 max-w-md font-body text-sm md:text-base leading-relaxed text-ink/60"
             >
                 Graduating 2027 · open to internships and full-time AI engineering
-                roles across Hyderabad, Bengaluru, GIFT City and other major hubs.
+                roles across Hyderabad, Bengaluru and GIFT City.
             </p>
 
             <ContactForm />

@@ -7,33 +7,33 @@ import Asterisk from "./Asterisk";
 const CARDS = [
     {
         title: "Deep Learning",
-        desc: "TensorFlow through CNNs, RNN/LSTMs and transformers. DeepLearning.AI Specialization certified.",
+        desc: "Neural networks, sequence models and visual recognition.",
         tags: "TensorFlow · CNN · Transformers",
-        stat: ["5 courses", "DeepLearning.AI"],
+        stat: ["5 courses", "specialization"],
     },
     {
         title: "Multi-Agent Systems",
-        desc: "Root-orchestrator pattern, agents as tools and shared session state, built with Google ADK and CrewAI.",
+        desc: "Orchestrated agents, shared state and tools into complete workflows.",
         tags: "Google ADK · CrewAI · Tool Calling",
-        stat: ["ADK", "+ CrewAI"],
+        stat: ["Root + tools", "orchestration"],
     },
     {
         title: "LLM Applications",
-        desc: "Prompt engineering, structured JSON output and grounded follow-up Q&A over contract text.",
+        desc: "Structured outputs and grounded answers over contract documents.",
         tags: "Gemini 2.5 · Prompt Engineering",
-        stat: ["RAG", "grounded Q&A"],
+        stat: ["Grounded", "answers"],
     },
     {
         title: "Backend Engineering",
-        desc: "FastAPI services with JWT auth, SQLAlchemy models and Alembic migrations.",
+        desc: "Service design, data modeling and versioned schemas.",
         tags: "FastAPI · PostgreSQL · JWT",
-        stat: ["REST", "+ auth"],
+        stat: ["Auth", "included"],
     },
     {
         title: "Frontend & Mobile",
-        desc: "React dashboards and Flutter mobile apps.",
+        desc: "Interfaces for web and mobile experiences.",
         tags: "React · Flutter · Dart",
-        stat: ["React", "+ Flutter"],
+        stat: ["Web + mobile", "interfaces"],
     },
 ];
 

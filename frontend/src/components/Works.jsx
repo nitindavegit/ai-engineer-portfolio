@@ -29,7 +29,7 @@ const PROJECTS = [
     {
         id: "bytebrief",
         title: "ByteBrief",
-        desc: "Four agents that find, summarize and publish trending tech news.",
+        desc: "Finds, summarizes and publishes trending tech news.",
         tags: ["CrewAI", "Gemini", "Serper"],
         year: "2025",
         url: "https://github.com/nitindavegit/CREWAI-X-Agent",
@@ -215,7 +215,7 @@ export default function Works() {
                     data-testid="side-projects-label"
                     className="font-mono text-[10px] md:text-xs tracking-[0.22em] uppercase text-dim mb-8 md:mb-12"
                 >
-                    Side projects · beyond the AI work
+                    Side projects
                 </p>
                 <div className="grid md:grid-cols-2 gap-8 md:gap-10">
                     {SIDE_PROJECTS.map((p) => (

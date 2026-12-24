@@ -277,9 +277,7 @@ export default function Hero({ ready }) {
                             className="font-body text-sm md:text-base leading-relaxed max-w-xs text-ink/70"
                             data-testid="hero-subline"
                         >
-                            AI Engineer. I build multi-agent systems and LLM
-                            applications: contract analysis, AI hiring, autonomous
-                            pipelines, with FastAPI backends.
+                            AI Engineer building multi-agent systems and LLM applications.
                         </motion.p>
                     </div>
                 </div>

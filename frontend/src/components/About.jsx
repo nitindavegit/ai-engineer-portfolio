@@ -17,10 +17,8 @@ const TEXT = [
     { t: "I" },
     { t: "build" },
     { t: "agents," },
-    { t: "self-running" },
-    { t: "pipelines" },
     { t: "and" },
-    { t: "systems" },
+    { t: "pipelines" },
     { t: "that" },
     { t: "read" },
     { t: "the" },
@@ -65,8 +63,6 @@ export default function About() {
         offset: ["start start", "end end"],
     });
     const manifestoProgress = useTransform(scrollYProgress, [0, 0.8], [0, 1]);
-    const bodyOpacity = useTransform(scrollYProgress, [0.8, 0.92], [0, 1]);
-    const bodyY = useTransform(scrollYProgress, [0.8, 0.92], [24, 0]);
 
     return (
         <section id="about" data-testid="about">
@@ -89,14 +85,6 @@ export default function About() {
                         ))}
                     </p>
 
-                    <motion.p
-                        data-testid="about-body"
-                        style={{ opacity: bodyOpacity, y: bodyY }}
-                        className="mt-10 md:mt-14 max-w-xl font-body text-sm md:text-base leading-relaxed text-ink/70"
-                    >
-                        ClauseIQ on Google ADK, ByteBrief on CrewAI, JobWise on
-                        FastAPI. Surat, graduating 2027.
-                    </motion.p>
                 </div>
             </div>
 

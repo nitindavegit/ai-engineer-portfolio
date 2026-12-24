@@ -12,9 +12,7 @@ import About from "./components/About";
 import Works from "./components/Works";
 import NeuralField from "./components/NeuralField";
 import BlurWords from "./components/BlurWords";
-import Bento from "./components/Bento";
 import BentoRadical from "./components/BentoRadical";
-import Experience from "./components/Experience";
 import ExperienceRadical from "./components/ExperienceRadical";
 import Footer from "./components/Footer";
 
