@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { motion, useScroll, useTransform, useMotionValue, useSpring } from "framer-motion";
-import Asterisk from "./Asterisk";
+import BlackHole from "./BlackHole";
 import { getFrameSet, frameUrl, FRAME_COUNT } from "../config";
 
 const letterVar = {
@@ -192,11 +192,14 @@ export default function Hero({ ready }) {
                         >
                             <span className="block" data-testid="hero-line-ai">
                                 <HeroLetters text="NITIN" offset={0} />
-                                <span className="inline-block overflow-hidden align-bottom pb-[0.05em] -mb-[0.05em]">
-                                    <motion.span variants={letterVar} custom={5} className="inline-block">
-                                        <Asterisk className="w-[9vw] h-[9vw] md:w-[6vw] md:h-[6vw] ml-[1.5vw] -mt-[1vw] spin-slow" />
-                                    </motion.span>
-                                </span>
+                                <motion.span
+                                    variants={fade}
+                                    custom={1}
+                                    aria-hidden="true"
+                                    className="relative inline-block align-middle -top-[1.2vw] ml-[3.6vw] w-[20vw] h-[12vw] md:-top-[1.2vw] md:ml-[4.6vw] md:w-[5vw] md:h-[4vw]"
+                                >
+                                    <BlackHole className="absolute inset-0 m-auto block w-[29vw] h-[18.125vw] md:w-[15vw] md:h-[9.375vw]" />
+                                </motion.span>
                             </span>
                             <span className="block" data-testid="hero-line-engineer">
                                 <HeroLetters text="DAVE" offset={6} />
@@ -227,7 +230,7 @@ export default function Hero({ ready }) {
                 </div>
 
                 <div className="relative z-10 mt-6 md:mt-0">
-                    <div className="flex flex-col md:flex-row md:items-end md:justify-start md:gap-16 gap-4 md:gap-8 pb-4 md:pb-6">
+                    <div className="flex flex-col md:flex-row md:items-end pb-4 md:pb-6">
                         <motion.p
                             variants={fade}
                             custom={2}
