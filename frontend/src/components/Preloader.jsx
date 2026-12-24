@@ -5,19 +5,10 @@ const GLYPHS = "▮◆<>/{}[]=+*#%01ZXKMN";
 const L1 = "NITIN";
 const L2 = "DAVE";
 
-const BOOT = [
-    "> init portfolio.kernel",
-    "> mounting agents: adk · crewai",
-    "> loading weights",
-    "> decoding identity",
-    "> ready ✓",
-];
-
 export default function Preloader({ onDone }) {
     const [count, setCount] = useState(0);
     const [l1, setL1] = useState(GLYPHS[0].repeat(L1.length));
     const [l2, setL2] = useState(GLYPHS[0].repeat(L2.length));
-    const [bootIdx, setBootIdx] = useState(0);
 
     useEffect(() => {
         let raf;
@@ -51,7 +42,6 @@ export default function Preloader({ onDone }) {
                 setCount(Math.round(p * 100));
                 setL1(scramble(L1, p, 0));
                 setL2(scramble(L2, p, L1.length));
-                setBootIdx(Math.min(BOOT.length - 1, Math.floor(raw * BOOT.length)));
                 lastUpdate = t;
             }
             if (raw < 1) raf = requestAnimationFrame(tick);
@@ -81,20 +71,9 @@ export default function Preloader({ onDone }) {
         >
             <div className="flex justify-between font-mono text-[10px] md:text-xs tracking-[0.2em] uppercase">
                 <span>Folio · ©2026</span>
-                <span className="text-dim">AI Engineer</span>
             </div>
 
             <div>
-                <div className="font-mono text-[10px] md:text-xs tracking-[0.18em] uppercase text-dim mb-6 md:mb-10 h-4 flex items-center gap-2">
-                    <span
-                        data-testid="preloader-boot"
-                        key={bootIdx}
-                        className="inline-block"
-                    >
-                        {BOOT[bootIdx]}
-                    </span>
-                    <span className="w-2.5 h-4 bg-volt animate-pulse inline-block" />
-                </div>
                 <h1 className="font-display font-extrabold uppercase tracking-tightest leading-[0.85] text-[22vw] md:text-[14vw]">
                     {lineOf(l1, "preloader-name-1")}
                     {lineOf(l2, "preloader-name-2")}
