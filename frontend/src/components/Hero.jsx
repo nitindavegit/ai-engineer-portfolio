@@ -42,25 +42,43 @@ function FrameScrub({ progressRef, setName }) {
     const canvasRef = useRef(null);
     const wrapRef = useRef(null);
     const imagesRef = useRef([]);
+    const frameIndexesRef = useRef([]);
     const drawnRef = useRef(-1);
 
     useEffect(() => {
         // first frames immediately so the hero isn't empty; bulk after load
+        const connection = navigator.connection;
+        const dataSaver =
+            connection?.saveData ||
+            connection?.effectiveType === "slow-2g" ||
+            connection?.effectiveType === "2g";
+        const stride = dataSaver ? 4 : 2;
+        const frameIndexes = Array.from(
+            { length: Math.ceil((FRAME_COUNT - 1) / stride) + 1 },
+            (_, i) => Math.min(i * stride, FRAME_COUNT - 1)
+        );
         const early = new Array(FRAME_COUNT);
-        for (let i = 0; i < 8; i++) {
+        frameIndexesRef.current = frameIndexes;
+        for (let i = 0; i < Math.min(8, frameIndexes.length); i++) {
+            const frameIndex = frameIndexes[i];
             const im = new Image();
-            im.src = frameUrl(setName, i);
-            early[i] = im;
+            im.fetchPriority = i === 0 ? "high" : "low";
+            im.decoding = "async";
+            im.src = frameUrl(setName, frameIndex);
+            early[frameIndex] = im;
         }
         imagesRef.current = early;
         drawnRef.current = -1;
         let t;
         const begin = () => {
             t = setTimeout(() => {
-                for (let i = 8; i < FRAME_COUNT; i++) {
+                for (let i = 8; i < frameIndexes.length; i++) {
+                    const frameIndex = frameIndexes[i];
                     const im = new Image();
-                    im.src = frameUrl(setName, i);
-                    early[i] = im;
+                    im.fetchPriority = "low";
+                    im.decoding = "async";
+                    im.src = frameUrl(setName, frameIndex);
+                    early[frameIndex] = im;
                 }
             }, 500);
         };
@@ -73,16 +91,20 @@ function FrameScrub({ progressRef, setName }) {
     }, [setName]);
 
     useEffect(() => {
-        let raf;
+        let raf = 0;
+        let running = false;
         const draw = () => {
+            if (!running) return;
             const canvas = canvasRef.current;
             const wrap = wrapRef.current;
             if (canvas && wrap) {
                 const p = progressRef.current;
-                const idx = Math.min(
-                    FRAME_COUNT - 1,
-                    Math.max(0, Math.floor(p * FRAME_COUNT))
+                const frameIndexes = frameIndexesRef.current;
+                const framePosition = Math.min(
+                    frameIndexes.length - 1,
+                    Math.max(0, Math.floor(p * frameIndexes.length))
                 );
+                const idx = frameIndexes[framePosition] ?? 0;
                 const dpr = Math.min(window.devicePixelRatio, 1.75);
                 const w = wrap.clientWidth;
                 const h = wrap.clientHeight;
@@ -116,8 +138,24 @@ function FrameScrub({ progressRef, setName }) {
             }
             raf = requestAnimationFrame(draw);
         };
-        raf = requestAnimationFrame(draw);
-        return () => cancelAnimationFrame(raf);
+        const start = () => {
+            if (running) return;
+            running = true;
+            raf = requestAnimationFrame(draw);
+        };
+        const stop = () => {
+            running = false;
+            cancelAnimationFrame(raf);
+        };
+        const io = new IntersectionObserver(
+            ([entry]) => (entry.isIntersecting ? start() : stop()),
+            { rootMargin: "100px 0px" }
+        );
+        io.observe(wrapRef.current);
+        return () => {
+            stop();
+            io.disconnect();
+        };
     }, [progressRef, setName]);
 
     return (

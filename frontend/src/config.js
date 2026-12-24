@@ -9,5 +9,7 @@ export function getFrameSet() {
     return p === "v1" || p === "v3" ? p : DEFAULT_FRAME_SET;
 }
 
-export const frameUrl = (set, i) =>
-    `/frames/${set}/ezgif-frame-${String(i + 1).padStart(3, "0")}.jpg`;
+export const frameUrl = (set, i) => {
+    const extension = set === "v3" ? "webp" : "jpg";
+    return `/frames/${set}/ezgif-frame-${String(i + 1).padStart(3, "0")}.${extension}`;
+};

@@ -22,7 +22,8 @@ export default function Preloader({ onDone }) {
     useEffect(() => {
         let raf;
         const t0 = performance.now();
-        const dur = 3600;
+        const dur = 1400;
+        let lastUpdate = t0;
         const scramble = (word, p, offset) =>
             word
                 .split("")
@@ -46,12 +47,15 @@ export default function Preloader({ onDone }) {
                           ? 0.7 + (raw - 0.7) * 0.33
                           : 0.75 + (raw - 0.85) * 1.67;
             const p = Math.min(1, Math.max(0, e));
-            setCount(Math.round(p * 100));
-            setL1(scramble(L1, p, 0));
-            setL2(scramble(L2, p, L1.length));
-            setBootIdx(Math.min(BOOT.length - 1, Math.floor(raw * BOOT.length)));
+            if (t - lastUpdate >= 50 || raw === 1) {
+                setCount(Math.round(p * 100));
+                setL1(scramble(L1, p, 0));
+                setL2(scramble(L2, p, L1.length));
+                setBootIdx(Math.min(BOOT.length - 1, Math.floor(raw * BOOT.length)));
+                lastUpdate = t;
+            }
             if (raw < 1) raf = requestAnimationFrame(tick);
-            else setTimeout(onDone, 650);
+            else onDone();
         };
         raf = requestAnimationFrame(tick);
         return () => cancelAnimationFrame(raf);
@@ -72,7 +76,7 @@ export default function Preloader({ onDone }) {
         <motion.div
             data-testid="preloader"
             exit={{ y: "-100%" }}
-            transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
             className="fixed inset-0 z-[100] bg-paper text-ink flex flex-col justify-between px-5 md:px-10 py-6 md:py-8 overflow-hidden"
         >
             <div className="flex justify-between font-mono text-[10px] md:text-xs tracking-[0.2em] uppercase">
